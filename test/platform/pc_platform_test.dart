@@ -113,7 +113,7 @@ void main() {
     test('app identity points at the unified STKPad++ repository', () {
       expect(AppBrand.repoName, 'stkpad-plus-plus');
       final pubspec = File('pubspec.yaml').readAsStringSync();
-      expect(pubspec, contains('name: stkpad\n'));
+      expect(pubspec, matches(RegExp(r'^name:\s*stkpad\r?$', multiLine: true)));
       final mainCpp = File('windows/runner/main.cpp').readAsStringSync();
       expect(mainCpp, contains('L"STKPad++"'));
       final rc = File('windows/runner/Runner.rc').readAsStringSync();
