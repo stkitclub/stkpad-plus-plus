@@ -1,0 +1,59 @@
+name: Build STKPad++ PC (Windows)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    name: Build Windows Release (PC)
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Fetch Dart packages
+        run: flutter pub get
+
+      - name: Static analysis and tests
+        run: |
+          flutter analyze --no-pub
+          flutter test --no-pub
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Package release folder and checksum
+        shell: pwsh
+        run: |
+          $src = "build\windows\x64\runner\Release"
+          $stamp = "${{ github.ref_name }}".Replace('/', '-')
+          $zip = "dist\STKPad++-PC-Windows-$stamp.zip"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path "$src\*" -DestinationPath $zip -Force
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  $(Split-Path $zip -Leaf)" | Set-Content -Encoding ascii "dist\SHA256SUMS.txt"
+          Get-ChildItem dist
+
+      - name: Upload PC Windows artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: STKPad++-PC-Windows
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          retention-days: 30
