@@ -11,7 +11,7 @@ Environment: Windows, Flutter **stable 3.50.4** (Dart bundled), no JDK/Android S
 | Check | Result |
 |---|---|
 | `flutter analyze --no-pub --suppress-analytics` | **No issues found** |
-| `flutter test --no-pub --suppress-analytics` | **194 tests passed** (unit + widget tests incl. app smoke, animation/splash, PC/desktop fallbacks, PC branding, release/legal checks) |
+| `flutter test --no-pub --suppress-analytics` | **195 tests passed** (unit + widget tests incl. app smoke, animation/splash, PC/desktop fallbacks, PC branding, release/legal checks) |
 | Localization parity (`test/l10n/l10n_parity_test.dart`) | 277 keys in `az/en/ru/tr`, 0 missing, 0 empty, 0 placeholder mismatch, every `tr()` key in `lib/` exists |
 | Version | `pubspec.yaml` `1.0.0+1`, `AppBrand.appVersion = '1.0.0'`, `AppBrand.buildNumber = 1`, `CHANGELOG.md` `[1.0.0]` — enforced by tests |
 | Release/legal docs | `LICENSE` (MIT), `PRIVACY.md`, `THIRD_PARTY_NOTICES.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md` present; every direct dependency listed in notices; no `INTERNET` permission injected — enforced by `test/release/release_docs_test.dart` |

@@ -50,7 +50,7 @@ Layihə artıq `stkpad-src.zip` daxilində deyil: bütün mənbə kodu birbaşa 
 ```bash
 flutter pub get
 flutter analyze --no-pub   # No issues found!
-flutter test --no-pub      # 194 test: unit + widget + PC/desktop + brend + release hüquqi yoxlamaları
+flutter test --no-pub      # 195 test: unit + widget + PC/desktop + brend + release hüquqi yoxlamaları
 ```
 
 Testlər `test/` qovluğundadır: `DevUtils`, `PathUtils`, `SearchReplacer`, `TextEncodingCodec`, formatter-lər (`JsonTools`, `MarkupFormatter`, `SqlFormatter`, `BracketDiagnostics`), sintaksis tokenizer/highlighter (`test/syntax/syntax_tokenizer_test.dart`), `EditorTab`, `line_diff`, `WorkspaceController`, `AppSettingsController`, SAF sənəd/icazə axını (`test/services/saf_document_test.dart`), PC platforma testləri (`test/platform/pc_platform_test.dart`: WebView dəstəyi matrisi, Windows/Linux HTML fallback-u, Markdown preview, masaüstü SafBridge fallback-i, `STKPad++` brend/repo yoxlaması, PC-də toxunmağa xas seçimlərin gizlədilməsi), lokalizasiya parity-si və tam tətbiq smoke widget testi. CI workflow-u (`build-apk.yml`) APK build-dən əvvəl `flutter analyze` və `flutter test` işlədir.
@@ -107,7 +107,7 @@ Release nəticəsi: `build\windows\x64\runner\Release\` qovluğu (içində `stkp
 
 ### 3b. GitHub Actions ilə Windows PC build (Visual Studio olmadan)
 
-`.github/workflows/build-windows.yml` workflow-u `windows-latest` runner-ində `flutter analyze`, `flutter test` və `flutter build windows --release` işlədir, `Release` qovluğunu ZIP-ə yığır və **`STKPad++-PC-Windows`** artifact-ı (plus `SHA256SUMS.txt`) kimi yükləyir. Push və ya **Actions → Build STKPad++ PC (Windows) → Run workflow** ilə işə salına bilər.
+`.github/workflows/build-windows.yml` workflow-u `windows-latest` runner-ində `flutter analyze`, `flutter test` və `flutter build windows --release` işlədir, `Release` qovluğunu ZIP-ə yığır və **`STKPad++-PC-Windows`** artifact-ı (plus `SHA256SUMS.txt`) kimi yükləyir. Push və ya **Actions → Build STKPad++ PC (Windows) → Run workflow** ilə işə salına bilər. `v*` teqi (məs. `v1.0.0`) push olunanda həmin workflow GitHub Release-i də yaradır: **Releases** səhifəsində `STKPad++-PC-Windows-v1.0.0.zip` + `SHA256SUMS.txt`.
 
 ### 4. Linux / macOS
 
@@ -122,7 +122,7 @@ flutter build macos --release        # build/macos/Build/Products/Release/stkpad
 
 ### 5. APK / Android qeydi
 
-Android build üçün `scripts/prepare_android.sh` və `scripts/build_apk.sh` (və `.github/workflows/build-apk.yml`) bu repoda da mövcuddur; `android/` qovluğu generasiya olunur və `.gitignore`-dadır. Ətraflı: [`DISTRIBUTION.md`](DISTRIBUTION.md).
+Android build üçün `scripts/prepare_android.sh` və `scripts/build_apk.sh` (və `.github/workflows/build-apk.yml`) bu repoda da mövcuddur; `android/` qovluğu generasiya olunur və `.gitignore`-dadır. Bu repoda APK yalnız CI artifact-ı kimi qurulur; Android GitHub Release-ləri mobil repodan (`stkitclub/stkpad-plus-plus-mobile`) yayımlanır. Ətraflı: [`DISTRIBUTION.md`](DISTRIBUTION.md).
 
 ## Layihə strukturu
 
@@ -155,8 +155,8 @@ Android build üçün `scripts/prepare_android.sh` və `scripts/build_apk.sh` (v
 │  ├─ prepare_android.sh
 │  └─ build_apk.sh
 ├─ test/                 # unit + widget smoke + PC platforma + release/leqal testləri
-├─ .github/workflows/build-apk.yml   # Android APK + GitHub Release
-├─ .github/workflows/build-windows.yml # Windows PC build artifact
+├─ .github/workflows/build-apk.yml   # Android APK CI artifact-ı
+├─ .github/workflows/build-windows.yml # Windows PC build + GitHub Release (v* teqi)
 ├─ DISTRIBUTION.md
 ├─ CHANGELOG.md
 ├─ PRIVACY.md
@@ -187,11 +187,12 @@ Tam analiz, aşkar edilmiş problemlər və onların həlli [`docs/ANALYSIS.md`]
 - Orijinal fayl yerində redaktə: Android SAF `content://` URI-ləri persistable icazə ilə saxlanılır, `Save` orijinal fayla yazır (app data qovluğuna kopya yoxdur); PC-də fayl `filePath` ilə yerində açılır və yerində saxlanılır.
 - PC uyğunlaşdırması: `PlatformCapabilities` ilə WebView dəstəyi yoxlanılır, Windows/Linux-da HTML preview mənbə fallback-i göstərir; `Settings`-də Android-ə xas icazə kartı gizlədilir və təkrar kart düzəldilib; Windows runner `STKPad++` adı, brend ikonu və 1360×860 ölçüsü ilə hazırlanıb; `.gitignore`-dan `/windows/` çıxarılıb.
 - Brendinq və PC mətnləri: tətbiq adı 4 dildə `STKPad++`-dır, “Mobile”/“mobil” mətnləri PC-yə uyğun təsvirlərlə əvəzlənib; Dart paketi `stkpad`, Windows icra faylı `stkpad.exe` (CMake, `Runner.rc`, `AppBrand.repoName = 'stkpad-plus-plus'`); Settings-də toxunmağa xas pinch-zoom və titrəmə seçimləri PC-də gizlədilir.
-- `flutter analyze`: 0 issue; `flutter test`: 194 test keçir.
+- Windows release: `v*` teqi push olunanda `.github/workflows/build-windows.yml` GitHub Release yaradır (`STKPad++-PC-Windows-<teq>.zip` + `SHA256SUMS.txt`); APK release-i isə mobil repodan yayımlanır.
+- `flutter analyze`: 0 issue; `flutter test`: 195 test keçir.
 
 Hələ də yalnız real mühitdə yoxlanıla bilən sahələr:
 
-- **Windows build (`flutter build windows --release`)** bu mühitdə (Visual Studio C++ workload / Windows SDK olmadığı üçün) işlədilə bilmədi; `windows/` runner və CMake faylları commit olunub, Dart tərəfi `flutter analyze` və 194 testlə yoxlanılıb. Build üçün yuxarıdakı “Tələblər”ə baxın.
+- **Windows build (`flutter build windows --release`)** bu mühitdə (Visual Studio C++ workload / Windows SDK olmadığı üçün) işlədilə bilmədi; `windows/` runner və CMake faylları commit olunub, Dart tərəfi `flutter analyze` və 195 testlə yoxlanılıb. Build üçün yuxarıdakı “Tələblər”ə baxın.
 - **APK build, native SAF/platform kanalı və intent handler, WebView, pinch-zoom, share** bu mühitdə (JDK/Android SDK/cihaz olmadığı üçün) kompilyasiya/real cihazda yoxlanılmayıb; Dart tərəfi fake körpü ilə unit/widget testlərlə əhatə olunub, CI workflow APK-nı build edir.
 - **HTML preview**: Windows/Linux-da canlı render və JS console yoxdur (mənbə görünüşü); real brauzer mühiti tələb olunur.
 - **Sintaksis yoxlaması tam parser deyil**: mötərizə/string/comment/regex balansı və Python girintisi yoxlanır, lakin dilin tam qrammatik/semantik analizi (tip yoxlaması, JS ASI və s.) əhatə olunmur.

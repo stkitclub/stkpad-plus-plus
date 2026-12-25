@@ -25,6 +25,11 @@ nömrəsi [Semantic Versioning](https://semver.org/) izləyir.
   `stkpad-plus-plus`.
 - Settings-də toxunmağa xas pinch-zoom və titrəmə seçimləri PC-də gizlədilir;
   brend/PC yoxlama testləri ilə birlikdə cəmi **194 test**.
+- Windows release: `v*` teqi push olunanda `.github/workflows/build-windows.yml`
+  GitHub Release yaradır (`STKPad++-PC-Windows-<teq>.zip` + `SHA256SUMS.txt`,
+  başlıq `STKPad++ <versiya> (Windows PC)`); `.github/workflows/build-apk.yml`
+  bu repoda yalnız CI artifact-ı qurur, APK release-i mobil repodan yayımlanır;
+  workflow yoxlama testi ilə cəmi **195 test**.
 - Sənədlər: `README.md` və `DISTRIBUTION.md` PC build təlimatları ilə yeniləndi
   (Visual Studio C++ workload, Developer Mode, `flutter build windows --release`).
 

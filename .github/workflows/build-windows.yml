@@ -10,6 +10,9 @@ concurrency:
   group: build-windows-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     name: Build Windows Release (PC)
@@ -57,3 +60,31 @@ jobs:
             dist/*.zip
             dist/SHA256SUMS.txt
           retention-days: 30
+
+      - name: Publish GitHub Release (tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          TITLE="STKPad++ ${TAG#v} (Windows PC)"
+          ZIP="dist/STKPad++-PC-Windows-${TAG}.zip"
+          NOTES="Portable Windows (x64) release of STKPad++.
+
+          - Source commit: ${GITHUB_SHA}
+          - Package: \`STKPad++-PC-Windows-${TAG}.zip\` (unzip the whole folder and run \`stkpad.exe\`)
+          - Checksum: \`SHA256SUMS.txt\` (verify with \`certutil -hashfile <zip> SHA256\` or \`sha256sum -c\`)
+          - Requires Windows 10/11 (64-bit); no installer, no admin rights, no network access."
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${ZIP}" dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "${TAG}" \
+              "${ZIP}" \
+              dist/SHA256SUMS.txt \
+              --title "${TITLE}" \
+              --notes "${NOTES}" \
+              --latest
+          fi
+          gh release view "${TAG}" --json url,assets --jq '{url: .url, assets: [.assets[].name]}'

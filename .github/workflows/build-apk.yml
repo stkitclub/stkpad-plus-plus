@@ -10,9 +10,6 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: false
 
-permissions:
-  contents: write
-
 jobs:
   build-apk:
     name: Build Release APK (Phone-Only CI)
@@ -177,29 +174,3 @@ jobs:
             dist/STKPad++-release.apk
             dist/SHA256SUMS.txt
           retention-days: 30
-
-      - name: Publish GitHub Release (tag v*)
-        if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          TAG="${GITHUB_REF_NAME}"
-          TITLE="STKPad++ ${TAG#v}"
-          NOTES="Universal release APK for Android (min SDK per Flutter default).
-
-          - Source commit: ${GITHUB_SHA}
-          - APK: \`STKPad++-release.apk\`
-          - Checksum: \`SHA256SUMS.txt\` (verify with \`sha256sum -c\` or certutil).
-
-          Note: this GitHub Release APK is release-mode but signed with the default
-          Flutter debug keystore because no production keystore is stored in CI.
-          Install it by allowing installation from unknown sources; for production
-          store publishing a private upload keystore is required."
-          gh release create "${TAG}" \
-            dist/STKPad++-release.apk \
-            dist/SHA256SUMS.txt \
-            --title "${TITLE}" \
-            --notes "${NOTES}" \
-            --latest
-          gh release view "${TAG}" --json url,assets --jq '{url: .url, assets: [.assets[].name]}'
