@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:stkpad_mobile/core/syntax/language_spec.dart';
-import 'package:stkpad_mobile/core/syntax/syntax_highlighter.dart';
-import 'package:stkpad_mobile/core/syntax/syntax_tokenizer.dart';
-import 'package:stkpad_mobile/core/theme/app_themes.dart';
+import 'package:stkpad/core/syntax/language_spec.dart';
+import 'package:stkpad/core/syntax/syntax_highlighter.dart';
+import 'package:stkpad/core/syntax/syntax_tokenizer.dart';
+import 'package:stkpad/core/theme/app_themes.dart';
 
 SyntaxToken tokenAt(
   CodeLanguage lang,

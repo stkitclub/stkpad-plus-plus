@@ -195,11 +195,11 @@ class WorkspaceController extends ChangeNotifier {
       id: _nextId(),
       title: 'welcome.py',
       language: CodeLanguage.python,
-      initialContent: '''# STKPad++ Mobile — IT Club (ADNSU nəzdində STK)
+      initialContent: '''# STKPad++ — IT Club (ADNSU nəzdində STK)
 # "Texnologiya hər kəs üçün!"
 
 def greet(club: str = "IT Club STK") -> str:
-    message = f"Welcome to STKPad++ Mobile ({club})!"
+    message = f"Welcome to STKPad++ ({club})!"
     print(message)
     return message
 

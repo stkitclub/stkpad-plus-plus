@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stkpad_mobile/core/diff/line_diff.dart';
+import 'package:stkpad/core/diff/line_diff.dart';
 
 void main() {
   group('computeLineDiff', () {

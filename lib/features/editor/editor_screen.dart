@@ -22,7 +22,7 @@ import '../settings/settings_screen.dart';
 import 'widgets/dev_toolbar.dart';
 import 'widgets/tab_bar_strip.dart';
 
-/// Main STKPad++ Mobile Phase 3 multi-tab IDE screen.
+/// Main STKPad++ Phase 3 multi-tab IDE screen.
 /// Includes inline code folding, smart auto-indent, auto-close pairs, pinch-to-zoom,
 /// active search highlights, line-ending converter, customizable dev toolbar, and snippets.
 class EditorScreen extends StatefulWidget {

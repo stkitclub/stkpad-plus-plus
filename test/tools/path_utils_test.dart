@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stkpad_mobile/core/tools/path_utils.dart';
+import 'package:stkpad/core/tools/path_utils.dart';
 
 void main() {
   group('PathUtils.isValidEntityName', () {

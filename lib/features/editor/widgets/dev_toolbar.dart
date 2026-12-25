@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_themes.dart';
 
-/// Quick-access mobile developer symbol & action bar docked above the keyboard.
+/// Quick-access developer symbol & action bar docked below the editor.
 /// Supports user-customized symbol order and visibility.
 class DevToolbar extends StatelessWidget {
   const DevToolbar({

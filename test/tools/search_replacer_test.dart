@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stkpad_mobile/core/tools/search_replacer.dart';
+import 'package:stkpad/core/tools/search_replacer.dart';
 
 void main() {
   group('SearchReplacer.expandReplacement', () {

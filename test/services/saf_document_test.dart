@@ -10,11 +10,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:stkpad_mobile/core/encoding/text_encodings.dart';
-import 'package:stkpad_mobile/core/l10n/app_localizations.dart';
-import 'package:stkpad_mobile/core/services/saf_bridge.dart';
-import 'package:stkpad_mobile/core/services/workspace_controller.dart';
-import 'package:stkpad_mobile/features/permissions/storage_permissions_screen.dart';
+import 'package:stkpad/core/encoding/text_encodings.dart';
+import 'package:stkpad/core/l10n/app_localizations.dart';
+import 'package:stkpad/core/services/saf_bridge.dart';
+import 'package:stkpad/core/services/workspace_controller.dart';
+import 'package:stkpad/features/permissions/storage_permissions_screen.dart';
 
 class _FakePathProvider extends PathProviderPlatform {
   _FakePathProvider(this.root);

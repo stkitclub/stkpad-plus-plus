@@ -1,11 +1,11 @@
-# Security Policy — STKPad++ Mobile
+# Security Policy — STKPad++
 
 ## Supported versions
 
 | Version | Supported |
 |---|---|
-| 0.7.x (latest) | Yes |
-| < 0.7.0 | No (please upgrade) |
+| 1.0.x (latest) | Yes |
+| < 1.0.0 | No (please upgrade) |
 
 ## Reporting a vulnerability
 
@@ -17,7 +17,7 @@ maintainers of IT Club STK directly. Include:
 
 - app version (shown on the splash screen, in **About**, and in
   `pubspec.yaml`),
-- Android version and device model,
+- operating system and version (e.g. Windows 11, Android 15 and device model),
 - clear reproduction steps,
 - impact (e.g. can another app read a file outside the chosen scope?).
 
@@ -27,7 +27,7 @@ notes unless you prefer to remain anonymous.
 
 ## Scope and threat model
 
-STKPad++ Mobile is an offline editor. Its main security-relevant surfaces are:
+STKPad++ is an offline editor. Its main security-relevant surfaces are:
 
 - **File access** — `file_picker` / Android Storage Access Framework and the
   native `stkpad/platform` channel (`MainActivity.kt`). Path traversal is

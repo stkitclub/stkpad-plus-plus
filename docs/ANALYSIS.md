@@ -1,4 +1,4 @@
-# STKPad++ Mobile — Code Analysis & Resolution Report
+# STKPad++ — Code Analysis & Resolution Report
 
 Date: 2026-12-24 (updated after fixes)
 Scope: original static review of the former `stkpad-src.zip` contents, now fixed and verified against the extracted
@@ -11,7 +11,7 @@ Environment: Windows, Flutter **stable 3.50.4** (Dart bundled), no JDK/Android S
 | Check | Result |
 |---|---|
 | `flutter analyze --no-pub --suppress-analytics` | **No issues found** |
-| `flutter test --no-pub --suppress-analytics` | **190 tests passed** (unit + widget tests incl. app smoke, animation/splash, PC/desktop fallbacks, release/legal checks) |
+| `flutter test --no-pub --suppress-analytics` | **194 tests passed** (unit + widget tests incl. app smoke, animation/splash, PC/desktop fallbacks, PC branding, release/legal checks) |
 | Localization parity (`test/l10n/l10n_parity_test.dart`) | 277 keys in `az/en/ru/tr`, 0 missing, 0 empty, 0 placeholder mismatch, every `tr()` key in `lib/` exists |
 | Version | `pubspec.yaml` `1.0.0+1`, `AppBrand.appVersion = '1.0.0'`, `AppBrand.buildNumber = 1`, `CHANGELOG.md` `[1.0.0]` — enforced by tests |
 | Release/legal docs | `LICENSE` (MIT), `PRIVACY.md`, `THIRD_PARTY_NOTICES.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md` present; every direct dependency listed in notices; no `INTERNET` permission injected — enforced by `test/release/release_docs_test.dart` |
@@ -74,7 +74,7 @@ Dependency migration required for Flutter 3.50: imports use `material_ui` / `cup
 | B4 | SDK/dependency constraints mismatch | **Partially fixed** | Deprecated `flutter_markdown` replaced with `flutter_markdown_plus`; UI packages migrated to `material_ui` / `cupertino_ui` for Flutter 3.50. `pubspec.yaml` still declares `sdk: ">=3.3.0 <4.0.0"` while the code needs Dart 3.6+/recent Flutter; README states the real requirement. |
 | B5 | Action tags valid | No change needed | — |
 | B6 | Version inconsistencies | **Fixed** | `pubspec.yaml` `1.0.0+1`, `AppBrand.appVersion = '1.0.0'`, `AppBrand.buildNumber = 7`, JSON snippet uses `AppBrand.appVersion`, `CHANGELOG.md` has `[1.0.0]`; tests assert consistency. |
-| B7 | Android overlay only shipped resources; no native Kotlin source | **Fixed** | `android_overlay/app/src/main/kotlin/az/edu/adnsu/stk/itclub/stkpad_mobile/MainActivity.kt` hosts the `stkpad/platform` MethodChannel. CI and `scripts/prepare_android.sh` copy the Kotlin overlay (overwriting Flutter's template `MainActivity`) and inject the storage `uses-permission` entries into the manifest. |
+| B7 | Android overlay only shipped resources; no native Kotlin source | **Fixed** | `android_overlay/app/src/main/kotlin/az/edu/adnsu/stk/itclub/stkpad/MainActivity.kt` hosts the `stkpad/platform` MethodChannel. CI and `scripts/prepare_android.sh` copy the Kotlin overlay (overwriting Flutter's template `MainActivity`) and inject the storage `uses-permission` entries into the manifest. |
 
 ---
 

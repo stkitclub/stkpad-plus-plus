@@ -37,3 +37,23 @@ This audit covers all **277 localization keys** across `assets/l10n/en.json`, `a
 | **Case-sensitive** (`ru`) | *Чувствительность к случаю* | **Учитывать регистр** | Avoids false friend *случай*; exact standard IDE label. |
 | **Whole word** (`tr`) | *Bütün kelime* | **Tam sözcük** | Exact Notepad++ Turkish label. |
 | **Whole word** (`ru`) | *Целое слово* | **Слово целиком** | Exact VS Code / Notepad++ Russian label. |
+
+## PC Branding & Platform-Neutral Wording (PC buraxılışı)
+
+| Key | Before | After (en / az / tr / ru) | Rationale |
+|---|---|---|---|
+| `app.name` | `STKPad++ Mobile` | **STKPad++** (all locales) | One product name for the desktop release; "Mobile" is no longer part of the visible brand. |
+| `app.tagline` | *Mobile IDE…* / *Mobil IDE…* / *Мобильная IDE…* | **Desktop IDE & advanced code editor** · *Masaüstü IDE və qabaqcıl kod redaktoru* · *Masaüstü IDE ve gelişmiş kod düzenleyici* · *Настольная IDE и продвинутый редактор кода* | Describes the PC build. |
+| `home.welcomeTitle` / `home.welcomeSubtitle` | *Welcome to STKPad++ Mobile* / *…mobile code and text editor…* | **Welcome to STKPad++** / *…desktop code and text editor…* (localized equivalents) | Platform-neutral welcome copy. |
+| `home.importSaf` | *Import from device (SAF)* | **Open file from device** (localized equivalents) | PC has no SAF picker; wording matches native file dialogs. |
+| `editor.tapLineToEdit` | *Tap a line to edit* | **Click a line to edit** (localized equivalents) | Mouse-first desktop wording. |
+| `settings.keyboardToolbar` | *Developer keyboard toolbar* | **Developer toolbar** (localized equivalents) | Not a soft-keyboard accessory on desktop. |
+| `about.description` | *…mobile code editor…* | **…desktop code editor…** (localized equivalents) | Accurate product description for the PC build. |
+
+Notes:
+- The key count stays **277**; all four locales keep key and placeholder parity.
+- Touch-only settings (`phase3.pinchZoom`, `settings.hapticFeedback`) and Android-only
+  storage-permission strings are still localized for Android builds, but their UI
+  entries are hidden on desktop (`PlatformCapabilities.isDesktop`).
+- `test/l10n/l10n_parity_test.dart` enforces that no localized value contains
+  "mobile"/"mobil"/"мобил" and that the JSON snippet uses `STKPad++`.

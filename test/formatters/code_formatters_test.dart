@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stkpad_mobile/core/formatters/code_formatters.dart';
-import 'package:stkpad_mobile/core/syntax/language_spec.dart';
+import 'package:stkpad/core/formatters/code_formatters.dart';
+import 'package:stkpad/core/syntax/language_spec.dart';
 
 void main() {
   group('offsetToLineCol', () {

@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stkpad_mobile/core/encoding/text_encodings.dart';
+import 'package:stkpad/core/encoding/text_encodings.dart';
 
 Uint8List bytesOf(List<int> list) => Uint8List.fromList(list);
 

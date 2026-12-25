@@ -1,13 +1,13 @@
 {
   "app": {
-    "name": "STKPad++ Mobile",
+    "name": "STKPad++",
     "shortName": "STKPad++",
     "owner": "IT Club — ADNSU nəzdində Sənaye və Texnologiya Kolleci",
     "underOrg": "TGT STK",
     "slogan": "Texnologiya hər kəs üçün!",
     "chairman": "Cahandar Məcidli",
     "phaseBadge": "Faza 1 • Baza və Lokalizasiya",
-    "tagline": "Mobil IDE və qabaqcıl kod redaktoru"
+    "tagline": "Masaüstü IDE və qabaqcıl kod redaktoru"
   },
   "nav": {
     "editor": "Redaktor",
@@ -18,12 +18,12 @@
     "about": "Haqqında"
   },
   "home": {
-    "welcomeTitle": "STKPad++ Mobile-a xoş gəlmisiniz",
-    "welcomeSubtitle": "ADNSU nəzdində STK IT Club üçün hazırlanmış mobil kod və mətn redaktoru.",
+    "welcomeTitle": "STKPad++-a xoş gəlmisiniz",
+    "welcomeSubtitle": "ADNSU nəzdində STK IT Club üçün hazırlanmış sürətli masaüstü kod və mətn redaktoru.",
     "quickActions": "Sürətli əməliyyatlar",
     "newFile": "Yeni fayl",
     "openFile": "Fayl aç",
-    "importSaf": "Cihazdan idxal et (SAF)",
+    "importSaf": "Cihazdan fayl aç",
     "recentFiles": "Son fayllar",
     "noRecentFiles": "Hələ heç bir fayl açılmayıb.",
     "activeTheme": "Aktiv mövzu",
@@ -59,7 +59,7 @@
     "codeFolding": "Kod qatlaması",
     "foldAll": "Hamısını qatla",
     "unfoldAll": "Hamısını aç",
-    "tapLineToEdit": "Redaktə üçün sətrə toxunun",
+    "tapLineToEdit": "Redaktə üçün sətrə klikləyin",
     "editAction": "Redaktə et",
     "wordWrap": "Sətir daşınması",
     "readOnly": "Yalnız oxumaq üçün",
@@ -206,7 +206,7 @@
     "backupAutosave": "Ehtiyat nüsxə və avtomatik saxlama",
     "autosave": "Avtomatik saxlama",
     "restoreSession": "Son sessiyanı bərpa et",
-    "keyboardToolbar": "Klaviatura üstü proqramçı paneli",
+    "keyboardToolbar": "Proqramçı paneli",
     "hapticFeedback": "Titrəmə əks-əlaqəsi"
   },
   "toolbar": {
@@ -216,7 +216,7 @@
   },
   "about": {
     "title": "Haqqında",
-    "description": "STKPad++ Mobile — tələbələr və proqramçılar üçün nəzərdə tutulmuş, Notepad++-dan ilhamlanan sürətli və çoxdilli mobil kod redaktorudur.",
+    "description": "STKPad++ — tələbələr və proqramçılar üçün nəzərdə tutulmuş, Notepad++-dan ilhamlanan sürətli və çoxdilli masaüstü kod redaktorudur.",
     "clubLabel": "Təşkilat",
     "institutionLabel": "Müəssisə",
     "institutionValue": "ADNSU nəzdində Sənaye və Texnologiya Kolleci",

@@ -17,7 +17,7 @@ class PaletteCommand {
   final VoidCallback onRun;
 }
 
-/// Mobile-friendly searchable Command Palette (replaces desktop Ctrl+Shift+P).
+/// Searchable Command Palette (bottom sheet that also works on desktop).
 class CommandPaletteSheet extends StatefulWidget {
   const CommandPaletteSheet({
     super.key,

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:stkpad_mobile/core/tools/dev_utils.dart';
+import 'package:stkpad/core/tools/dev_utils.dart';
 
 void main() {
   group('DevUtils encoding', () {

@@ -1,4 +1,4 @@
-name: Build STKPad++ Mobile APK
+name: Build STKPad++ APK
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
         run: |
           if [ ! -d "android" ]; then
             echo "Generating Android/Gradle scaffolding..."
-            flutter create --platforms=android --org az.edu.adnsu.stk.itclub --project-name stkpad_mobile .
+            flutter create --platforms=android --org az.edu.adnsu.stk.itclub --project-name stkpad .
             # `flutter create` drops a template test/widget_test.dart that
             # references the placeholder `MyApp`; the real smoke test lives in
             # test/widget/app_smoke_test.dart, so remove the template.
@@ -85,7 +85,7 @@ jobs:
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           if manifest.exists():
               txt = manifest.read_text(encoding="utf-8")
-              txt = re.sub(r'android:label="[^"]*"', 'android:label="STKPad++ Mobile"', txt, count=1)
+              txt = re.sub(r'android:label="[^"]*"', 'android:label="STKPad++"', txt, count=1)
               if 'android:roundIcon=' not in txt:
                   txt = txt.replace(
                       'android:icon="@mipmap/ic_launcher"',
@@ -164,17 +164,17 @@ jobs:
       - name: Rename and stage APK
         run: |
           mkdir -p dist
-          cp build_src/build/app/outputs/flutter-apk/app-release.apk dist/STKPad++-Mobile-release.apk
-          (cd dist && sha256sum STKPad++-Mobile-release.apk > SHA256SUMS.txt)
+          cp build_src/build/app/outputs/flutter-apk/app-release.apk dist/STKPad++-release.apk
+          (cd dist && sha256sum STKPad++-release.apk > SHA256SUMS.txt)
           ls -lh dist/
           cat dist/SHA256SUMS.txt
 
       - name: Upload downloadable APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: STKPad++-Mobile-Release-APK
+          name: STKPad++-Release-APK
           path: |
-            dist/STKPad++-Mobile-release.apk
+            dist/STKPad++-release.apk
             dist/SHA256SUMS.txt
           retention-days: 30
 
@@ -185,11 +185,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          TITLE="STKPad++ Mobile ${TAG#v}"
+          TITLE="STKPad++ ${TAG#v}"
           NOTES="Universal release APK for Android (min SDK per Flutter default).
 
           - Source commit: ${GITHUB_SHA}
-          - APK: \`STKPad++-Mobile-release.apk\`
+          - APK: \`STKPad++-release.apk\`
           - Checksum: \`SHA256SUMS.txt\` (verify with \`sha256sum -c\` or certutil).
 
           Note: this GitHub Release APK is release-mode but signed with the default
@@ -197,7 +197,7 @@ jobs:
           Install it by allowing installation from unknown sources; for production
           store publishing a private upload keystore is required."
           gh release create "${TAG}" \
-            dist/STKPad++-Mobile-release.apk \
+            dist/STKPad++-release.apk \
             dist/SHA256SUMS.txt \
             --title "${TITLE}" \
             --notes "${NOTES}" \

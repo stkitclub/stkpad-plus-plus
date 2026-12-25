@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stkpad_mobile/core/constants/app_brand.dart';
-import 'package:stkpad_mobile/core/snippets/code_snippets.dart';
-import 'package:stkpad_mobile/core/syntax/language_spec.dart';
+import 'package:stkpad/core/constants/app_brand.dart';
+import 'package:stkpad/core/snippets/code_snippets.dart';
+import 'package:stkpad/core/syntax/language_spec.dart';
 
 Map<String, String> _flatten(Map<String, dynamic> source, [String prefix = '']) {
   final out = <String, String>{};
@@ -90,6 +90,21 @@ void main() {
         expect(englishKeys, contains('encodings.$enc'));
       }
     });
+
+    test('brand strings are platform-neutral and never say Mobile', () {
+      final mobileWord = RegExp(r'mobile|mobil|мобил', caseSensitive: false);
+      for (final lang in AppBrand.supportedLocales) {
+        final map = locales[lang]!;
+        expect(map['app.name'], 'STKPad++', reason: lang);
+        for (final entry in map.entries) {
+          expect(
+            mobileWord.hasMatch(entry.value),
+            isFalse,
+            reason: '$lang/${entry.key} still mentions mobile: ${entry.value}',
+          );
+        }
+      }
+    });
   });
 
   group('CodeSnippets', () {
@@ -107,8 +122,18 @@ void main() {
     test('JSON template is valid JSON and uses the app version', () {
       final template = CodeSnippets.templateFor(CodeLanguage.json);
       final decoded = json.decode(template) as Map<String, dynamic>;
-      expect(decoded['app'], 'STKPad++ Mobile');
+      expect(decoded['app'], 'STKPad++');
       expect(decoded['version'], AppBrand.appVersion);
+    });
+
+    test('no starter template carries the old Mobile brand', () {
+      for (final lang in CodeLanguage.values) {
+        expect(
+          CodeSnippets.templateFor(lang).toLowerCase(),
+          isNot(contains('mobile')),
+          reason: lang.name,
+        );
+      }
     });
 
     test('brand metadata is internally consistent', () {

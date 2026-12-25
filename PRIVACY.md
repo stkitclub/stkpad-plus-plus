@@ -1,15 +1,15 @@
-# Privacy Policy — STKPad++ Mobile
+# Privacy Policy — STKPad++
 
 **Last updated:** 2026-12-25 · **Applies to:** version 1.0.0 and later
 
-STKPad++ Mobile is an offline code and text editor developed by **IT Club STK
+STKPad++ is an offline code and text editor developed by **IT Club STK
 (Industry and Technology College under ASOIU)**. This policy explains what
 data the app handles and why. The short version: **the app does not collect,
 transmit or sell any personal data, and it has no network access.**
 
 ## 1. Data we collect
 
-**None.** STKPad++ Mobile has no user accounts, no sign-in, no analytics, no
+**None.** STKPad++ has no user accounts, no sign-in, no analytics, no
 crash reporting, no advertising SDK and no telemetry of any kind. The app
 does not request the Android `INTERNET` permission, so it cannot send your
 files, keystrokes or usage information anywhere.
@@ -20,8 +20,8 @@ The app only stores data locally on your device, in order to do its job:
 
 | Data | Where it lives | Why |
 |---|---|---|
-| Open tabs, unsaved buffers, recent files, workspace notes | App-private storage and the workspace folder you choose (`Download/STKPadWorkspace` by default, or app documents if direct storage is unavailable) | Restore your session and let you reopen files |
-| Settings (language, theme, font size, tab size, word-wrap, auto-indent, etc.) | Android `SharedPreferences` (app-private) | Remember your preferences |
+| Open tabs, unsaved buffers, recent files, workspace notes | App-private storage and the workspace folder you choose (`Download/STKPadWorkspace` on Android or `Documents/STKPadWorkspace` on desktop PCs by default, or app documents if direct storage is unavailable) | Restore your session and let you reopen files |
+| Settings (language, theme, font size, tab size, word-wrap, auto-indent, etc.) | Platform preferences (`SharedPreferences`, app-private) | Remember your preferences |
 | SAF document URIs and their persisted permission grants | Android system + app-private session file | Re-open and **save in place** to the exact file you picked |
 
 Files you open through Android's document picker (Storage Access Framework)
@@ -60,8 +60,10 @@ from anyone, including children under 13/16.
 ## 6. Security
 
 Files remain on your device and are processed locally. Android's app sandbox
-and scoped storage protect other apps from your private data. If you discover
-a security issue, please follow [`SECURITY.md`](SECURITY.md).
+and scoped storage protect other apps from your private data. On desktop PCs
+(Windows/Linux/macOS) the app uses native system file dialogs and requests no
+runtime permissions. If you discover a security issue, please follow
+[`SECURITY.md`](SECURITY.md).
 
 ## 7. Changes to this policy
 
@@ -80,6 +82,8 @@ published site) and use that URL in Play Console.
 
 ---
 
-**Qısa Azərbaycanca xülasə:** STKPad++ Mobile heç bir şəxsi məlumat
+**Qısa Azərbaycanca xülasə:** STKPad++ heç bir şəxsi məlumat
 toplamır, internet icazəsi istəmir və heç bir telemetriya/analitika göndərmir.
-Bütün fayllar və parametrlər yalnız cihazınızda qalır.
+Bütün fayllar və parametrlər yalnız cihazınızda qalır. PC (Windows/Linux/macOS)
+versiyası faylları yerli sistem dialoqları ilə açır və heç bir runtime icazəsi
+tələb etmir.

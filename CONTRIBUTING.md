@@ -1,4 +1,4 @@
-# Contributing — STKPad++ Mobile
+# Contributing — STKPad++
 
 Təşəkkürlər! Layihə IT Club STK (ADNSU nəzdində Sənaye və Texnologiya
 Kolleci) tərəfindən açıq mənbə olaraq paylaşılır və töhfələrə açıqdır.

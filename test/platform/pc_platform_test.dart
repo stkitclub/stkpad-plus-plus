@@ -9,12 +9,17 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:stkpad_mobile/core/l10n/app_localizations.dart';
-import 'package:stkpad_mobile/core/models/editor_tab.dart';
-import 'package:stkpad_mobile/core/services/platform_capabilities.dart';
-import 'package:stkpad_mobile/core/services/saf_bridge.dart';
-import 'package:stkpad_mobile/core/syntax/language_spec.dart';
-import 'package:stkpad_mobile/features/preview/preview_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:stkpad/core/constants/app_brand.dart';
+import 'package:stkpad/core/l10n/app_localizations.dart';
+import 'package:stkpad/core/l10n/app_settings_controller.dart';
+import 'package:stkpad/core/models/editor_tab.dart';
+import 'package:stkpad/core/services/platform_capabilities.dart';
+import 'package:stkpad/core/services/saf_bridge.dart';
+import 'package:stkpad/core/syntax/language_spec.dart';
+import 'package:stkpad/features/preview/preview_screen.dart';
+import 'package:stkpad/features/settings/settings_screen.dart';
 
 /// Loads English strings synchronously from disk so widget tests settle
 /// deterministically without waiting on asynchronous asset bundle I/O.
@@ -104,6 +109,23 @@ void main() {
     });
   });
 
+  group('PC branding', () {
+    test('app identity points at the unified STKPad++ repository', () {
+      expect(AppBrand.repoName, 'stkpad-plus-plus');
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      expect(pubspec, contains('name: stkpad\n'));
+      final mainCpp = File('windows/runner/main.cpp').readAsStringSync();
+      expect(mainCpp, contains('L"STKPad++"'));
+      final rc = File('windows/runner/Runner.rc').readAsStringSync();
+      expect(rc, contains('"ProductName", "STKPad++"'));
+      expect(rc, contains('"OriginalFilename", "stkpad.exe"'));
+      expect(rc, isNot(contains('stkpad_mobile')));
+      final cmake = File('windows/CMakeLists.txt').readAsStringSync();
+      expect(cmake, contains('project(stkpad '));
+      expect(cmake, contains('set(BINARY_NAME "stkpad")'));
+    });
+  });
+
   group('Desktop (non-Android) behaviour', () {
     test('SAF bridge reports no Android document or permission support',
         () async {
@@ -158,6 +180,28 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byType(SelectableText), findsOneWidget);
       expect(find.textContaining('<p>Linux desktop</p>'), findsOneWidget);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('Settings hides touch-only and Android-only options on desktop',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      final settings = AppSettingsController();
+      addTearDown(settings.dispose);
+
+      await tester.pumpWidget(
+        ChangeNotifierProvider<AppSettingsController>.value(
+          value: settings,
+          child: _wrap(const SettingsScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Developer toolbar'), findsOneWidget);
+      expect(find.text('Pinch-to-zoom font'), findsNothing);
+      expect(find.text('Haptic feedback'), findsNothing);
+      expect(find.text('Storage access'), findsNothing);
       debugDefaultTargetPlatformOverride = null;
     });
 

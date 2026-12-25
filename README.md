@@ -5,7 +5,7 @@
 >
 > Chairman / Lead: **Cahandar Məcidli**
 
-STKPad++ — Notepad++-dən ilhamlanan, offline işləyən, çoxdilli (AZ / TR / EN / RU) kod redaktoru və yüngül IDE-dir. Flutter ilə yazılıb. Bu repozitoriya (`stkpad++`) proqramın **PC (masaüstü) versiyasıdır**: Android buraxılışındakı (`stkpad-plus-plus-mobile`, 1.0.0) eyni Dart kod bazası üzərində qurulur, əlavə olaraq Windows runner, masaüstü fayl dialoqları və platforma fallback-ləri ilə təchiz olunub.
+STKPad++ — Notepad++-dən ilhamlanan, offline işləyən, çoxdilli (AZ / TR / EN / RU) kod redaktoru və yüngül IDE-dir. Flutter ilə yazılıb. Bu repozitoriya (`stkitclub/stkpad-plus-plus`) proqramın əsas mənbəyidir: **PC (masaüstü)** versiyası üçün Windows runner, masaüstü fayl dialoqları və platforma fallback-ləri buradadır; Android buraxılışı (`stkpad-plus-plus-mobile`, 1.0.0) də eyni Dart kod bazasından qurulur.
 
 Layihə artıq `stkpad-src.zip` daxilində deyil: bütün mənbə kodu birbaşa bu repozitoriyanın kökündədir (open-source layout).
 
@@ -13,7 +13,7 @@ Layihə artıq `stkpad-src.zip` daxilində deyil: bütün mənbə kodu birbaşa 
 
 - **Çoxtablı redaktor**: tab yaratma, dəyişmə, pinləmə, sıralama, dublikat, ad dəyişmə, bağlama.
 - **17 dil üçün sintaksis vurğulaması və yoxlama**: Python, JavaScript/TypeScript (JSX daxil), HTML, CSS, C/C++, Java, C#, PHP, SQL, JSON, XML, Markdown, YAML, Bash. Tokenizer açar sözləri, sətir/rəy comment-ləri, çoxsətirli/triple string-ləri, ədədləri (hex/bin/oct/float/suffix), tipo/funksiya adlarını, operator/punktuasiyanı, HTML/XML/JSX teq və atributlarını, entity-ləri, JSON/YAML açarlarını, CSS hex rənglərini və vahidlərini, Markdown başlıq/bold/link/sitat siyahılarını, Bash/PHP dəyişənlərini, preprocessor/include sətirlərini və decorator/annotation-ları ayrı-ayrı token kimi rəngləyir. Mötərizə uyğunluğu string/comment/regex daxilindəki mötərizələri saymır; diaqnostika uyğunsuz/qapanmamış mötərizə, qapanmamış string/block comment, HTML comment və Python girinti səhvlərini (gözlənilən blok, artıq girinti, uyğunsuz dedent) sətir/sütunla göstərir. 120 000 simvoldan uzun fayllarda vurğulama caret ətrafındakı sətirə uyğunlaşdırılmış pəncərədə davam edir.
-- **Ağıllı redaktə**: avto-indent, bracket/quote auto-close, redaktə edilə bilən kod qatlaması (folding — sətrə toxunanda avtomatik açılır və kursor həmin sətrə qoyulur), sətir nömrələri, word-wrap, pinch-to-zoom.
+- **Ağıllı redaktə**: avto-indent, bracket/quote auto-close, redaktə edilə bilən kod qatlaması (folding — sətrə klikləyəndə avtomatik açılır və kursor həmin sətrə qoyulur), sətir nömrələri, word-wrap, pinch-to-zoom (toxunma panellərdə).
 - **Axtarış və dəyişdirmə**: Regex, böyük/kiçik hərfə həssaslıq, tam söz, bütün açıq tablarda axtarış, canlı highlight.
 - **Fayl idarəsi (PC)**: `Fayl aç` masaüstü fayl dialoqu (`file_picker`) ilə orijinal faylı açır və tab onun **tam yolunu** (`filePath`) yadda saxlayır — fayl app qovluğuna kopyalanmır. `Save` dəyişiklikləri həmin faylın üzərinə yerində yazır. `Save as` sistemin “Farklı saxla” dialoqunu açır və seçilən yerə yazır. Başlıqsız tab üçün `Save` faylı `Documents/STKPadWorkspace` (workspace) qovluğuna yazır; mövcud faylın üzərinə yazmır. Workspace explorer, son fayllar və fayl statistikası işləyir.
 - **Preview**: Markdown native render olunur (offline, split-view). HTML preview Android/iOS/macOS-da daxili WebView ilə canlı (JS console ilə) işləyir; **Windows və Linux-da** `webview_flutter` dəstəyi olmadığı üçün HTML preview tətbiqi çökmədən məlumat qeydi + sənədin mənbə kodu görünüşünə keçir (JS console gizlədilir).
@@ -50,10 +50,10 @@ Layihə artıq `stkpad-src.zip` daxilində deyil: bütün mənbə kodu birbaşa 
 ```bash
 flutter pub get
 flutter analyze --no-pub   # No issues found!
-flutter test --no-pub      # 190 test: unit + widget + PC/desktop + release hüquqi yoxlamaları
+flutter test --no-pub      # 194 test: unit + widget + PC/desktop + brend + release hüquqi yoxlamaları
 ```
 
-Testlər `test/` qovluğundadır: `DevUtils`, `PathUtils`, `SearchReplacer`, `TextEncodingCodec`, formatter-lər (`JsonTools`, `MarkupFormatter`, `SqlFormatter`, `BracketDiagnostics`), sintaksis tokenizer/highlighter (`test/syntax/syntax_tokenizer_test.dart`), `EditorTab`, `line_diff`, `WorkspaceController`, `AppSettingsController`, SAF sənəd/icazə axını (`test/services/saf_document_test.dart`), PC platforma testləri (`test/platform/pc_platform_test.dart`: WebView dəstəyi matrisi, Windows/Linux HTML fallback-u, Markdown preview, masaüstü SafBridge fallback-i), lokalizasiya parity-si və tam tətbiq smoke widget testi. CI workflow-u (`build-apk.yml`) APK build-dən əvvəl `flutter analyze` və `flutter test` işlədir.
+Testlər `test/` qovluğundadır: `DevUtils`, `PathUtils`, `SearchReplacer`, `TextEncodingCodec`, formatter-lər (`JsonTools`, `MarkupFormatter`, `SqlFormatter`, `BracketDiagnostics`), sintaksis tokenizer/highlighter (`test/syntax/syntax_tokenizer_test.dart`), `EditorTab`, `line_diff`, `WorkspaceController`, `AppSettingsController`, SAF sənəd/icazə axını (`test/services/saf_document_test.dart`), PC platforma testləri (`test/platform/pc_platform_test.dart`: WebView dəstəyi matrisi, Windows/Linux HTML fallback-u, Markdown preview, masaüstü SafBridge fallback-i, `STKPad++` brend/repo yoxlaması, PC-də toxunmağa xas seçimlərin gizlədilməsi), lokalizasiya parity-si və tam tətbiq smoke widget testi. CI workflow-u (`build-apk.yml`) APK build-dən əvvəl `flutter analyze` və `flutter test` işlədir.
 
 ### Fayl açma/saxlama (PC / masaüstü)
 
@@ -77,11 +77,11 @@ Testlər `test/` qovluğundadır: `DevUtils`, `PathUtils`, `SearchReplacer`, `Te
 ### 1. Repozitoriyanı klonla
 
 ```bash
-git clone https://github.com/stkitclub/stkpad-plus-plus-pc.git stkpad++
+git clone https://github.com/stkitclub/stkpad-plus-plus.git stkpad++
 cd stkpad++
 ```
 
-> Qeyd: bu qovluq (`stkpad++`) ayrıca PC repozitoriyasıdır — <https://github.com/stkitclub/stkpad-plus-plus-pc>; mənbə mobil repo-dan (`stkpad-plus-plus-mobile`, `v1.0.0`) götürülüb.
+> Qeyd: repo — <https://github.com/stkitclub/stkpad-plus-plus>; mənbə kod `stkpad-plus-plus-mobile` (`v1.0.0`) buraxılışından götürülüb.
 
 ### 2. Asılılıqları hazırla
 
@@ -93,7 +93,7 @@ flutter pub get
 `flutter create` artıq bu repo-da bir dəfə işlədilib və `windows/` runner-i commit olunub. Yenidən generasiya lazım olsa:
 
 ```bash
-flutter create --platforms=windows --org az.edu.adnsu.stk.itclub --project-name stkpad_mobile .
+flutter create --platforms=windows --org az.edu.adnsu.stk.itclub --project-name stkpad .
 ```
 
 ### 3. Windows build və işə salma
@@ -103,7 +103,7 @@ flutter run -d windows              # development
 flutter build windows --release     # Release build
 ```
 
-Release nəticəsi: `build\windows\x64\runner\Release\` qovluğu (içində `stkpad_mobile.exe`, `flutter_windows.dll`, `data\` və plugin DLL-ləri). **Paylaşarkən bütün `Release` qovluğunu** (və ya onun ZIP-ini) paylaşın, tək `.exe` faylını deyil. Qovluğu istənilən yerə köçürmək olar; installer (MSIX/MSI) bu buraxılışa daxil deyil.
+Release nəticəsi: `build\windows\x64\runner\Release\` qovluğu (içində `stkpad.exe`, `flutter_windows.dll`, `data\` və plugin DLL-ləri). **Paylaşarkən bütün `Release` qovluğunu** (və ya onun ZIP-ini) paylaşın, tək `.exe` faylını deyil. Qovluğu istənilən yerə köçürmək olar; installer (MSIX/MSI) bu buraxılışa daxil deyil.
 
 ### 3b. GitHub Actions ilə Windows PC build (Visual Studio olmadan)
 
@@ -112,10 +112,10 @@ Release nəticəsi: `build\windows\x64\runner\Release\` qovluğu (içində `stkp
 ### 4. Linux / macOS
 
 ```bash
-flutter create --platforms=linux,macos --org az.edu.adnsu.stk.itclub --project-name stkpad_mobile .
+flutter create --platforms=linux,macos --org az.edu.adnsu.stk.itclub --project-name stkpad .
 flutter pub get
 flutter build linux --release        # build/linux/x64/release/bundle/
-flutter build macos --release        # build/macos/Build/Products/Release/stkpad_mobile.app
+flutter build macos --release        # build/macos/Build/Products/Release/stkpad.app
 ```
 
 > Bu repoda yalnız `windows/` runner commit olunub; Linux/macOS runner-ləri yuxarıdakı `flutter create` ilə lokal yaradılır (`.gitignore`-dadır). Linux-da HTML preview da mənbə fallback-inə keçir; macOS-də həm WebView, həm də native file dialoqları işləyir.
@@ -186,11 +186,12 @@ Tam analiz, aşkar edilmiş problemlər və onların həlli [`docs/ANALYSIS.md`]
 - Bütün async UI əməliyyatlarında `mounted` yoxlaması və xəta mesajları var; HTML preview canlı yenilənir və JS konsol logları məhdudlaşdırılıb.
 - Orijinal fayl yerində redaktə: Android SAF `content://` URI-ləri persistable icazə ilə saxlanılır, `Save` orijinal fayla yazır (app data qovluğuna kopya yoxdur); PC-də fayl `filePath` ilə yerində açılır və yerində saxlanılır.
 - PC uyğunlaşdırması: `PlatformCapabilities` ilə WebView dəstəyi yoxlanılır, Windows/Linux-da HTML preview mənbə fallback-i göstərir; `Settings`-də Android-ə xas icazə kartı gizlədilir və təkrar kart düzəldilib; Windows runner `STKPad++` adı, brend ikonu və 1360×860 ölçüsü ilə hazırlanıb; `.gitignore`-dan `/windows/` çıxarılıb.
-- `flutter analyze`: 0 issue; `flutter test`: 190 test keçir.
+- Brendinq və PC mətnləri: tətbiq adı 4 dildə `STKPad++`-dır, “Mobile”/“mobil” mətnləri PC-yə uyğun təsvirlərlə əvəzlənib; Dart paketi `stkpad`, Windows icra faylı `stkpad.exe` (CMake, `Runner.rc`, `AppBrand.repoName = 'stkpad-plus-plus'`); Settings-də toxunmağa xas pinch-zoom və titrəmə seçimləri PC-də gizlədilir.
+- `flutter analyze`: 0 issue; `flutter test`: 194 test keçir.
 
 Hələ də yalnız real mühitdə yoxlanıla bilən sahələr:
 
-- **Windows build (`flutter build windows --release`)** bu mühitdə (Visual Studio C++ workload / Windows SDK olmadığı üçün) işlədilə bilmədi; `windows/` runner və CMake faylları commit olunub, Dart tərəfi `flutter analyze` və 190 testlə yoxlanılıb. Build üçün yuxarıdakı “Tələblər”ə baxın.
+- **Windows build (`flutter build windows --release`)** bu mühitdə (Visual Studio C++ workload / Windows SDK olmadığı üçün) işlədilə bilmədi; `windows/` runner və CMake faylları commit olunub, Dart tərəfi `flutter analyze` və 194 testlə yoxlanılıb. Build üçün yuxarıdakı “Tələblər”ə baxın.
 - **APK build, native SAF/platform kanalı və intent handler, WebView, pinch-zoom, share** bu mühitdə (JDK/Android SDK/cihaz olmadığı üçün) kompilyasiya/real cihazda yoxlanılmayıb; Dart tərəfi fake körpü ilə unit/widget testlərlə əhatə olunub, CI workflow APK-nı build edir.
 - **HTML preview**: Windows/Linux-da canlı render və JS console yoxdur (mənbə görünüşü); real brauzer mühiti tələb olunur.
 - **Sintaksis yoxlaması tam parser deyil**: mötərizə/string/comment/regex balansı və Python girintisi yoxlanır, lakin dilin tam qrammatik/semantik analizi (tip yoxlaması, JS ASI və s.) əhatə olunmur.
@@ -224,7 +225,7 @@ Yayımdan əvvəl və açıq paylaşım üçün vacib sənədlər:
 - [`DISTRIBUTION.md`](DISTRIBUTION.md) — yayım modeli, PC və APK build, release
   checklist-i.
 
-**Brend və əmtəə nişanı qeydi:** **STKPad++** / **STKPad++ Mobile** adı, loqosu/ikonu və
+**Brend və əmtəə nişanı qeydi:** **STKPad++** adı, loqosu/ikonu və
 *"Texnologiya hər kəs üçün!"* şüarı **IT Club STK (ADNSU nəzdində Sənaye və
 Texnologiya Kolleci)**-nə məxsusdur; MIT lisenziyası mənbə kodunu əhatə edir,
 klub adı/loqosundan təsdiq təəssüratı yaradan istifadə hüququ vermir.

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:stkpad_mobile/core/l10n/app_settings_controller.dart';
+import 'package:stkpad/core/l10n/app_settings_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

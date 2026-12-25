@@ -1,4 +1,4 @@
-# Changelog — STKPad++ Mobile
+# Changelog — STKPad++
 
 Bütün əhəmiyyətli dəyişikliklər bu faylda qeyd olunur. Format
 [Keep a Changelog](https://keepachangelog.com/) prinsipinə əsaslanır, versiya
@@ -17,6 +17,14 @@ nömrəsi [Semantic Versioning](https://semver.org/) izləyir.
   gizlədilir, Settings-də təkrar icazə kartı silinib.
 - Yeni açar: `test/platform/pc_platform_test.dart` (WebView matrisi, Windows/Linux
   HTML fallback, Markdown preview, SafBridge desktop fallback) — cəmi **190 test**.
+- Brendinq təmizləndi: tətbiq adı 4 dildə `STKPad++`, "Mobile"/"mobil" mətnləri
+  PC-yə uyğun təsvirlərlə əvəzləndi (`app.name`, `app.tagline`,
+  `home.welcome*`, `about.description`, snippet və qarşılama tabı).
+- Dart paketi `stkpad_mobile` → `stkpad`, Windows exe `stkpad.exe`, CMake
+  `project(stkpad)`/`Runner.rc` məhsul məlumatı yeniləndi; GitHub repo adı
+  `stkpad-plus-plus`.
+- Settings-də toxunmağa xas pinch-zoom və titrəmə seçimləri PC-də gizlədilir;
+  brend/PC yoxlama testləri ilə birlikdə cəmi **194 test**.
 - Sənədlər: `README.md` və `DISTRIBUTION.md` PC build təlimatları ilə yeniləndi
   (Visual Studio C++ workload, Developer Mode, `flutter build windows --release`).
 

@@ -1,13 +1,13 @@
 {
   "app": {
-    "name": "STKPad++ Mobile",
+    "name": "STKPad++",
     "shortName": "STKPad++",
     "owner": "IT Club — Колледж промышленности и технологий при АГУНП (STK)",
     "underOrg": "TGT STK",
     "slogan": "Texnologiya hər kəs üçün!",
     "chairman": "Cahandar Məcidli",
     "phaseBadge": "Этап 1 • Основа и локализация",
-    "tagline": "Мобильная IDE и продвинутый редактор кода"
+    "tagline": "Настольная IDE и продвинутый редактор кода"
   },
   "nav": {
     "editor": "Редактор",
@@ -18,12 +18,12 @@
     "about": "О приложении"
   },
   "home": {
-    "welcomeTitle": "Добро пожаловать в STKPad++ Mobile",
-    "welcomeSubtitle": "Мобильный редактор кода и текста, созданный для IT Club колледжа STK при АГУНП.",
+    "welcomeTitle": "Добро пожаловать в STKPad++",
+    "welcomeSubtitle": "Быстрый настольный редактор кода и текста, созданный для IT Club колледжа STK при АГУНП.",
     "quickActions": "Быстрые действия",
     "newFile": "Новый файл",
     "openFile": "Открыть файл",
-    "importSaf": "Импорт с устройства (SAF)",
+    "importSaf": "Открыть файл с устройства",
     "recentFiles": "Недавние файлы",
     "noRecentFiles": "Открытых файлов пока нет.",
     "activeTheme": "Активная тема",
@@ -206,7 +206,7 @@
     "backupAutosave": "Резервное копирование и автосохранение",
     "autosave": "Автосохранение",
     "restoreSession": "Восстанавливать прошлую сессию",
-    "keyboardToolbar": "Панель разработчика над клавиатурой",
+    "keyboardToolbar": "Панель инструментов разработчика",
     "hapticFeedback": "Тактильный отклик"
   },
   "toolbar": {
@@ -216,7 +216,7 @@
   },
   "about": {
     "title": "О приложении",
-    "description": "STKPad++ Mobile — быстрый, мультиязычный мобильный редактор кода в стиле Notepad++, созданный для студентов и разработчиков.",
+    "description": "STKPad++ — быстрый, мультиязычный настольный редактор кода в стиле Notepad++, созданный для студентов и разработчиков.",
     "clubLabel": "Клуб",
     "institutionLabel": "Учебное заведение",
     "institutionValue": "ADNSU nəzdində Sənaye və Texnologiya Kolleci (STK)",

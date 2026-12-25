@@ -1,4 +1,4 @@
-/// Official brand identity & asset constants for STKPad++ Mobile.
+/// Official brand identity & asset constants for STKPad++.
 class AppBrand {
   AppBrand._();
 
@@ -6,7 +6,7 @@ class AppBrand {
   // identity metadata and asset paths so no legacy palette leaks into the UI.
 
   // Metadata identifiers (non-localized proper nouns)
-  static const String repoName = 'stkpad-plus-plus-mobile';
+  static const String repoName = 'stkpad-plus-plus';
   static const String appVersion = '1.0.0';
   static const int buildNumber = 1;
 

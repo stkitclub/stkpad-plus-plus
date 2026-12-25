@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../core/constants/app_brand.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/l10n/app_settings_controller.dart';
+import '../../core/services/platform_capabilities.dart';
 import '../../core/services/saf_bridge.dart';
 import '../../core/theme/app_themes.dart';
 import '../about/about_screen.dart';
@@ -107,6 +108,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final settings = context.watch<AppSettingsController>();
+    final isDesktop = PlatformCapabilities.isDesktop;
 
     return Scaffold(
       appBar: AppBar(
@@ -219,12 +221,16 @@ class SettingsScreen extends StatelessWidget {
                   value: settings.autoClosePairs,
                   onChanged: settings.setAutoClosePairs,
                 ),
-                const Divider(),
-                SwitchListTile(
-                  title: Text(l10n.tr('phase3.pinchZoom')),
-                  value: settings.pinchZoom,
-                  onChanged: settings.setPinchZoom,
-                ),
+                // Pinch-to-zoom and haptic feedback are touch-only features;
+                // hide them on desktop PCs where they have no effect.
+                if (!isDesktop) ...[
+                  const Divider(),
+                  SwitchListTile(
+                    title: Text(l10n.tr('phase3.pinchZoom')),
+                    value: settings.pinchZoom,
+                    onChanged: settings.setPinchZoom,
+                  ),
+                ],
                 const Divider(),
                 SwitchListTile(
                   title: Text(l10n.tr('settings.keyboardToolbar')),
@@ -244,12 +250,14 @@ class SettingsScreen extends StatelessWidget {
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => _showToolbarCustomizer(context, settings),
                 ),
-                const Divider(),
-                SwitchListTile(
-                  title: Text(l10n.tr('settings.hapticFeedback')),
-                  value: settings.hapticFeedback,
-                  onChanged: settings.setHapticFeedback,
-                ),
+                if (!isDesktop) ...[
+                  const Divider(),
+                  SwitchListTile(
+                    title: Text(l10n.tr('settings.hapticFeedback')),
+                    value: settings.hapticFeedback,
+                    onChanged: settings.setHapticFeedback,
+                  ),
+                ],
                 const Divider(),
                 SwitchListTile(
                   title: Text(l10n.tr('settings.restoreSession')),

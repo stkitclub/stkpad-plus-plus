@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:stkpad_mobile/core/encoding/text_encodings.dart';
-import 'package:stkpad_mobile/core/services/workspace_controller.dart';
+import 'package:stkpad/core/encoding/text_encodings.dart';
+import 'package:stkpad/core/services/workspace_controller.dart';
 
 class _FakePathProvider extends PathProviderPlatform {
   _FakePathProvider(this.root);

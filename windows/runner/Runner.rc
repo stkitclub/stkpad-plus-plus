@@ -92,9 +92,9 @@ BEGIN
             VALUE "CompanyName", "IT Club STK (ADNSU)" "\0"
             VALUE "FileDescription", "STKPad++ - offline code editor and lightweight IDE" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "stkpad_mobile" "\0"
+            VALUE "InternalName", "stkpad" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 IT Club STK. MIT License." "\0"
-            VALUE "OriginalFilename", "stkpad_mobile.exe" "\0"
+            VALUE "OriginalFilename", "stkpad.exe" "\0"
             VALUE "ProductName", "STKPad++" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

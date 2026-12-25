@@ -12,7 +12,7 @@ echo "==> Building release APK"
 flutter build apk --release
 
 mkdir -p "$ROOT_DIR/dist"
-OUT="$ROOT_DIR/dist/STKPad++-Mobile-release.apk"
+OUT="$ROOT_DIR/dist/STKPad++-release.apk"
 cp "$STAGE_DIR/build/app/outputs/flutter-apk/app-release.apk" "$OUT"
 
 echo "==> APK ready: $OUT"

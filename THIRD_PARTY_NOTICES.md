@@ -1,6 +1,6 @@
-# Third-Party Notices — STKPad++ Mobile
+# Third-Party Notices — STKPad++
 
-STKPad++ Mobile is released under the MIT License (see [`LICENSE`](LICENSE)).
+STKPad++ is released under the MIT License (see [`LICENSE`](LICENSE)).
 The application is built with Flutter and uses the open-source packages listed
 below. Each package remains under its own license; this file records the
 attribution required by those licenses.
@@ -152,12 +152,12 @@ compiled into the Android APK). The full license text is available at
 
 ## Brand and trademark notice
 
-- **STKPad++ Mobile**, the STK logo/icon and the tagline *"Texnologiya hər kəs
+- **STKPad++**, the STK logo/icon and the tagline *"Texnologiya hər kəs
   üçün!"* are assets of **IT Club STK (Industry and Technology College under
   ASOIU)**. The MIT License covers the source code; it does not grant rights
   to use the club name or logo to imply endorsement of derivative products.
 - **Notepad++** is a trademark of its respective owner (Don Ho). STKPad++
-  Mobile is an independent project "inspired by Notepad++"; it is not
+  is an independent project "inspired by Notepad++"; it is not
   affiliated with, sponsored by, or endorsed by the Notepad++ project, and it
   does not include Notepad++ source code or binaries. References in UI text
   and localization are descriptive only.

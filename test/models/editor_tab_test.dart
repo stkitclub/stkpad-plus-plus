@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stkpad_mobile/core/encoding/text_encodings.dart';
-import 'package:stkpad_mobile/core/models/editor_tab.dart';
-import 'package:stkpad_mobile/core/syntax/language_spec.dart';
+import 'package:stkpad/core/encoding/text_encodings.dart';
+import 'package:stkpad/core/models/editor_tab.dart';
+import 'package:stkpad/core/syntax/language_spec.dart';
 
 EditorTab makeTab(String text, {CodeLanguage lang = CodeLanguage.plainText}) =>
     EditorTab(

@@ -1,13 +1,13 @@
 {
   "app": {
-    "name": "STKPad++ Mobile",
+    "name": "STKPad++",
     "shortName": "STKPad++",
     "owner": "IT Club — Industry and Technology College under ASOIU (STK)",
     "underOrg": "TGT STK",
     "slogan": "Texnologiya hər kəs üçün!",
     "chairman": "Cahandar Məcidli",
     "phaseBadge": "Phase 1 • Foundation & L10n",
-    "tagline": "Mobile IDE & advanced code editor"
+    "tagline": "Desktop IDE & advanced code editor"
   },
   "nav": {
     "editor": "Editor",
@@ -18,12 +18,12 @@
     "about": "About"
   },
   "home": {
-    "welcomeTitle": "Welcome to STKPad++ Mobile",
-    "welcomeSubtitle": "A fast mobile code and text editor built for IT Club at STK under ASOIU.",
+    "welcomeTitle": "Welcome to STKPad++",
+    "welcomeSubtitle": "A fast desktop code and text editor built for IT Club at STK under ASOIU.",
     "quickActions": "Quick actions",
     "newFile": "New file",
     "openFile": "Open file",
-    "importSaf": "Import from device (SAF)",
+    "importSaf": "Open file from device",
     "recentFiles": "Recent files",
     "noRecentFiles": "No files opened yet.",
     "activeTheme": "Active theme",
@@ -59,7 +59,7 @@
     "codeFolding": "Code folding",
     "foldAll": "Fold all",
     "unfoldAll": "Unfold all",
-    "tapLineToEdit": "Tap a line to edit",
+    "tapLineToEdit": "Click a line to edit",
     "editAction": "Edit",
     "wordWrap": "Word wrap",
     "readOnly": "Read-only",
@@ -206,7 +206,7 @@
     "backupAutosave": "Backup & autosave",
     "autosave": "Autosave",
     "restoreSession": "Restore previous session",
-    "keyboardToolbar": "Developer keyboard toolbar",
+    "keyboardToolbar": "Developer toolbar",
     "hapticFeedback": "Haptic feedback"
   },
   "toolbar": {
@@ -216,7 +216,7 @@
   },
   "about": {
     "title": "About",
-    "description": "STKPad++ Mobile is a fast, multilingual, Notepad++-inspired mobile code editor crafted for students and developers.",
+    "description": "STKPad++ is a fast, multilingual, Notepad++-inspired desktop code editor crafted for students and developers.",
     "clubLabel": "Club",
     "institutionLabel": "Institution",
     "institutionValue": "ADNSU nəzdində Sənaye və Texnologiya Kolleci (STK)",

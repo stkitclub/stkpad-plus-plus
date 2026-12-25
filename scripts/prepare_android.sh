@@ -24,7 +24,7 @@ cd "$STAGE_DIR"
 
 if [ ! -d "android" ]; then
   echo "==> Generating Android/Gradle scaffolding"
-  flutter create --platforms=android --org az.edu.adnsu.stk.itclub --project-name stkpad_mobile .
+  flutter create --platforms=android --org az.edu.adnsu.stk.itclub --project-name stkpad .
   # `flutter create` drops a template test/widget_test.dart that references
   # the placeholder `MyApp`; the real smoke test lives in
   # test/widget/app_smoke_test.dart, so remove the template.
@@ -60,7 +60,7 @@ from pathlib import Path
 manifest = Path("android/app/src/main/AndroidManifest.xml")
 if manifest.exists():
     txt = manifest.read_text(encoding="utf-8")
-    txt = re.sub(r'android:label="[^"]*"', 'android:label="STKPad++ Mobile"', txt, count=1)
+    txt = re.sub(r'android:label="[^"]*"', 'android:label="STKPad++"', txt, count=1)
     if 'android:roundIcon=' not in txt:
         txt = txt.replace(
             'android:icon="@mipmap/ic_launcher"',

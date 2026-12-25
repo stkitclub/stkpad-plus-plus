@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stkpad_mobile/core/constants/app_brand.dart';
+import 'package:stkpad/core/constants/app_brand.dart';
 
 String _read(String path) => File(path).readAsStringSync();
 
@@ -168,12 +168,16 @@ void main() {
 
     test('README and DISTRIBUTION document the release checks', () {
       final readme = _read('README.md');
-      expect(readme, contains('190 test'));
+      expect(readme, contains('194 test'));
       expect(readme, contains('Versiya'));
+      expect(readme, contains('github.com/stkitclub/stkpad-plus-plus'));
+      expect(readme, isNot(contains('stkpad-plus-plus-pc')));
       final distribution = _read('DISTRIBUTION.md');
       expect(distribution, contains('1.0.0+1'));
       expect(distribution, contains('THIRD_PARTY_NOTICES.md'));
-      expect(distribution, contains('190 unit + widget + release tests'));
+      expect(distribution, contains('194 unit + widget + release tests'));
+      expect(distribution, contains('stkpad.exe'));
+      expect(distribution, isNot(contains('stkpad_mobile')));
     });
   });
 }
