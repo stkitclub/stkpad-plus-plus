@@ -463,6 +463,41 @@ if __name__ == "__main__":
     return tab;
   }
 
+  /// Opens every readable path in [paths] as a tab and focuses the last one.
+  ///
+  /// Used by Windows "Open with"/command-line launches and by files forwarded
+  /// from a second launch to the already running window. Missing or unreadable
+  /// paths are ignored so one bad argument never blocks the others.
+  Future<void> openLocalFiles(Iterable<String> paths) async {
+    EditorTab? lastOpened;
+    for (final raw in paths) {
+      final path = raw.trim();
+      if (path.isEmpty) continue;
+      try {
+        final tab = await openLocalFile(path);
+        if (tab != null) lastOpened = tab;
+      } catch (_) {
+        // Skip unreadable paths (permissions, deleted files, devices).
+      }
+    }
+    if (lastOpened != null) {
+      final idx = tabs.indexOf(lastOpened);
+      if (idx >= 0) selectTab(idx);
+    }
+  }
+
+  /// Removes [path] from the recent files list without touching the file.
+  Future<void> removeRecent(String path) async {
+    if (!recentPaths.remove(path)) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_recentKey, recentPaths);
+    } catch (_) {
+      // Recent list is best-effort.
+    }
+    notifyListeners();
+  }
+
   String _applyLineEnding(String text, String lineEnding) {
     final lf = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
     switch (lineEnding) {

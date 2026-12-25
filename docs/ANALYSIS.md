@@ -11,9 +11,9 @@ Environment: Windows, Flutter **stable 3.50.4** (Dart bundled), no JDK/Android S
 | Check | Result |
 |---|---|
 | `flutter analyze --no-pub --suppress-analytics` | **No issues found** |
-| `flutter test --no-pub --suppress-analytics` | **195 tests passed** (unit + widget tests incl. app smoke, animation/splash, PC/desktop fallbacks, PC branding, release/legal checks) |
-| Localization parity (`test/l10n/l10n_parity_test.dart`) | 277 keys in `az/en/ru/tr`, 0 missing, 0 empty, 0 placeholder mismatch, every `tr()` key in `lib/` exists |
-| Version | `pubspec.yaml` `1.0.0+1`, `AppBrand.appVersion = '1.0.0'`, `AppBrand.buildNumber = 1`, `CHANGELOG.md` `[1.0.0]` — enforced by tests |
+| `flutter test --no-pub --suppress-analytics` | **203 tests passed** (unit + widget tests incl. app smoke, animation/splash, PC/desktop fallbacks, PC branding, release/legal checks) |
+| Localization parity (`test/l10n/l10n_parity_test.dart`) | 323 keys in `az/en/ru/tr`, 0 missing, 0 empty, 0 placeholder mismatch, every `tr()` key in `lib/` exists |
+| Version | `pubspec.yaml` `1.1.0+2`, `AppBrand.appVersion = '1.1.0'`, `AppBrand.buildNumber = 2`, `CHANGELOG.md` `[1.1.0]` — enforced by tests |
 | Release/legal docs | `LICENSE` (MIT), `PRIVACY.md`, `THIRD_PARTY_NOTICES.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md` present; every direct dependency listed in notices; no `INTERNET` permission injected — enforced by `test/release/release_docs_test.dart` |
 | Android APK build / device smoke | **Not run locally** (no JDK/Android SDK/git/device). CI workflow runs analyze + test before `flutter build apk --release`. |
 | Windows PC build (`flutter build windows --release`) | **Not run locally** (no Visual Studio C++ workload / Windows SDK). `windows/` runner is committed; run the build on a machine with the "Desktop development with C++" workload or via a Windows CI runner. Desktop code paths are covered by `test/platform/pc_platform_test.dart` and the existing workspace/fake-bridge tests. |

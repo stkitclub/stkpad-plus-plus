@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
@@ -5,16 +8,39 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:provider/provider.dart';
 import 'core/l10n/app_localizations.dart';
 import 'core/l10n/app_settings_controller.dart';
+import 'core/services/desktop_bridge.dart';
+import 'core/services/windows_file_association.dart';
 import 'core/services/workspace_controller.dart';
 import 'features/splash/app_root.dart';
 
-Future<void> main() async {
+Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = AppSettingsController();
   await settings.loadSaved();
 
   final workspace = WorkspaceController();
   await workspace.initialize(restoreSession: settings.restoreSession);
+
+  // Desktop file-open plumbing:
+  // * Windows "Open with" / command line delivers the first files as process
+  //   arguments (Dart entrypoint args).
+  // * A second launch while STKPad++ is already running forwards files through
+  //   the native `stkpad/platform` channel (WM_COPYDATA -> `openFiles`).
+  DesktopBridge.install(onOpenFiles: workspace.openLocalFiles);
+  final launchFiles = DesktopBridge.existingFilesFromArgs(args);
+  if (launchFiles.isNotEmpty) {
+    await workspace.openLocalFiles(launchFiles);
+  }
+  final pendingFiles = await DesktopBridge.takePendingFiles();
+  if (pendingFiles.isNotEmpty) {
+    await workspace.openLocalFiles(pendingFiles);
+  }
+
+  // Per-user Windows integration ("Open with" list + Default apps). Cheap
+  // no-op when already up to date and never blocks the UI.
+  if (Platform.isWindows) {
+    unawaited(WindowsFileAssociation.ensureRegistered().catchError((_) => false));
+  }
 
   runApp(
     MultiProvider(

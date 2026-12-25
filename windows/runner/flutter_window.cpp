@@ -1,13 +1,38 @@
 #include "flutter_window.h"
 
+#include <flutter/flutter_engine.h>
+#include <flutter/standard_method_codec.h>
+#include <flutter_windows.h>
+
 #include <optional>
+#include <string>
+#include <vector>
 
 #include "flutter/generated_plugin_registrant.h"
+
+namespace {
+
+// dwData tag used by WM_COPYDATA when a second instance forwards file paths.
+constexpr ULONG_PTR kCopyDataOpenFiles = 0x53544B50;  // 'STKP'
+
+std::string WideToUtf8(const std::wstring& wide) {
+  if (wide.empty()) return std::string();
+  int size = ::WideCharToMultiByte(CP_UTF8, 0, wide.data(),
+                                   static_cast<int>(wide.size()), nullptr, 0,
+                                   nullptr, nullptr);
+  if (size <= 0) return std::string();
+  std::string out(static_cast<size_t>(size), '\0');
+  ::WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(wide.size()),
+                        out.data(), size, nullptr, nullptr);
+  return out;
+}
+
+}  // namespace
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
 
-FlutterWindow::~FlutterWindow() {}
+FlutterWindow::~FlutterWindow() { channel_.reset(); }
 
 bool FlutterWindow::OnCreate() {
   if (!Win32Window::OnCreate()) {
@@ -25,6 +50,46 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
   RegisterPlugins(flutter_controller_->engine());
+
+  channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+      flutter_controller_->engine()->messenger(), "stkpad/platform",
+      &flutter::StandardMethodCodec::GetInstance());
+  channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<flutter::EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
+                 result) {
+        const std::string& method = call.method_name();
+        if (method == "takePendingFiles") {
+          flutter::EncodableList files;
+          for (const auto& path : pending_files_) {
+            files.push_back(flutter::EncodableValue(path));
+          }
+          pending_files_.clear();
+          result->Success(flutter::EncodableValue(files));
+        } else if (method == "setFullscreen") {
+          bool next = !fullscreen_;
+          if (const bool* value = std::get_if<bool>(call.arguments())) {
+            next = *value;
+          }
+          SetFullscreen(next);
+          result->Success(flutter::EncodableValue(fullscreen_));
+        } else if (method == "toggleFullscreen") {
+          SetFullscreen(!fullscreen_);
+          result->Success(flutter::EncodableValue(fullscreen_));
+        } else if (method == "isFullscreen") {
+          result->Success(flutter::EncodableValue(fullscreen_));
+        } else if (method == "focusWindow") {
+          HWND hwnd = GetHandle();
+          if (hwnd) {
+            if (::IsIconic(hwnd)) ::ShowWindow(hwnd, SW_RESTORE);
+            ::SetForegroundWindow(hwnd);
+          }
+          result->Success();
+        } else {
+          result->NotImplemented();
+        }
+      });
+
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -40,6 +105,7 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  channel_.reset();
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
   }
@@ -47,10 +113,93 @@ void FlutterWindow::OnDestroy() {
   Win32Window::OnDestroy();
 }
 
+void FlutterWindow::EnqueueIncomingFiles(
+    const std::vector<std::string>& files) {
+  if (files.empty()) return;
+  for (const auto& path : files) {
+    pending_files_.push_back(path);
+  }
+  if (channel_) {
+    flutter::EncodableList list;
+    for (const auto& path : pending_files_) {
+      list.push_back(flutter::EncodableValue(path));
+    }
+    pending_files_.clear();
+    channel_->InvokeMethod(
+        "openFiles",
+        std::make_unique<flutter::EncodableValue>(std::move(list)));
+  }
+}
+
+void FlutterWindow::SetFullscreen(bool fullscreen) {
+  if (fullscreen == fullscreen_) return;
+  HWND hwnd = GetHandle();
+  if (!hwnd) {
+    fullscreen_ = fullscreen;
+    return;
+  }
+
+  if (fullscreen) {
+    saved_style_ = ::GetWindowLongPtr(hwnd, GWL_STYLE);
+    saved_placement_.length = sizeof(saved_placement_);
+    ::GetWindowPlacement(hwnd, &saved_placement_);
+
+    HMONITOR monitor = ::MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+    MONITORINFO info{};
+    info.cbSize = sizeof(info);
+    if (::GetMonitorInfo(monitor, &info)) {
+      ::SetWindowLongPtr(hwnd, GWL_STYLE,
+                         (saved_style_ & ~WS_OVERLAPPEDWINDOW) | WS_POPUP |
+                             WS_VISIBLE);
+      ::SetWindowPos(hwnd, HWND_TOP, info.rcMonitor.left,
+                     info.rcMonitor.top, info.rcMonitor.right - info.rcMonitor.left,
+                     info.rcMonitor.bottom - info.rcMonitor.top,
+                     SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
+    }
+  } else {
+    ::SetWindowLongPtr(hwnd, GWL_STYLE, saved_style_);
+    ::SetWindowPlacement(hwnd, &saved_placement_);
+    ::SetWindowPos(hwnd, nullptr, 0, 0, 0, 0,
+                   SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER |
+                       SWP_FRAMECHANGED);
+  }
+
+  fullscreen_ = fullscreen;
+  if (channel_) {
+    channel_->InvokeMethod(
+        "fullscreenChanged",
+        std::make_unique<flutter::EncodableValue>(fullscreen_));
+  }
+}
+
 LRESULT
 FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
                               WPARAM const wparam,
                               LPARAM const lparam) noexcept {
+  // A second launch ("Open with" on an already running app) forwards file
+  // paths to this window through WM_COPYDATA.
+  if (message == WM_COPYDATA) {
+    auto* cds = reinterpret_cast<const COPYDATASTRUCT*>(lparam);
+    if (cds != nullptr && cds->dwData == kCopyDataOpenFiles &&
+        cds->lpData != nullptr && cds->cbData >= sizeof(wchar_t)) {
+      std::wstring payload(static_cast<const wchar_t*>(cds->lpData),
+                           cds->cbData / sizeof(wchar_t));
+      std::vector<std::string> files;
+      size_t start = 0;
+      while (start < payload.size()) {
+        size_t end = payload.find(L'\n', start);
+        if (end == std::wstring::npos) end = payload.size();
+        std::wstring item = payload.substr(start, end - start);
+        while (!item.empty() && item.back() == L'\0') item.pop_back();
+        if (!item.empty()) files.push_back(WideToUtf8(item));
+        start = end + 1;
+      }
+      EnqueueIncomingFiles(files);
+      return TRUE;
+    }
+    return FALSE;
+  }
+
   // Give Flutter, including plugins, an opportunity to handle window messages.
   if (flutter_controller_) {
     std::optional<LRESULT> result =

@@ -4,6 +4,54 @@ Bütün əhəmiyyətli dəyişikliklər bu faylda qeyd olunur. Format
 [Keep a Changelog](https://keepachangelog.com/) prinsipinə əsaslanır, versiya
 nömrəsi [Semantic Versioning](https://semver.org/) izləyir.
 
+## [1.1.0] — 2026-12-25
+
+Windows PC buraxılışı 1.1.0: masaüstü inteqrasiyası, klaviatura qısayolları və
+fərdi toolbar simvolları.
+
+- Versiya `1.1.0+2` (`pubspec.yaml`, `AppBrand.appVersion`,
+  `AppBrand.buildNumber`); `CHANGELOG.md` `[1.1.0]` və sənədlər sinxron.
+- **Windows "Open with" və fayl ötürülməsi (2.1.1–2.1.2)**: `windows/runner/main.cpp`
+  əmr sətri arqumentlərini (`CommandLineToArgvW`) fayl kimi qəbul edir; tək nüsxə
+  mutex-i və `WM_COPYDATA` ilə ikinci çağırış faylı artıq işləyən pəncərəyə ötürür.
+  `flutter_window.cpp`-də `stkpad/platform` MethodChannel (`takePendingFiles`,
+  `openFiles`, `setFullscreen`, `toggleFullscreen`, `isFullscreen`, `focusWindow`,
+  `fullscreenChanged`) əlavə olunub. Dart tərəfdə `DesktopBridge` (kanal olmayan
+  platformalarda təhlükəsiz fallback), `main(List<String> args)` ilə başlanğıc
+  fayllarının açılması və `WorkspaceController.openLocalFiles`/`removeRecent`.
+  Yeni `WindowsFileAssociation` `HKCU\Software\Classes` + `RegisteredApplications`
+  altında istifadəçi səviyyəsində qeydiyyat yaradır (admin tələb etmir), Settings-də
+  “Windows integration” kartı və `scripts/register_windows_open_with.ps1`
+  (`-Unregister` dəstəyi ilə) əlavə edilib.
+- **Tam ekran (2.1.4)**: native `SetWindowLongPtr`/`SetWindowPos`/`MonitorFromWindow`
+  ilə çərçivəsiz tam ekran və `WINDOWPLACEMENT` ilə əvvəlki ölçünün bərpası; `F11`,
+  `Esc`, AppBar düyməsi, menyu və command palette əmri; tətbiq `fullscreenChanged`
+  hadisəsi ilə sinxronlaşır.
+- **Klaviatura qısayolları (1.3)**: `CallbackShortcuts` ilə `Ctrl+S`,
+  `Ctrl+Shift+S`, `Ctrl+Alt+S`, `Ctrl+N`, `Ctrl+Shift+N`, `Ctrl+O`, `Ctrl+W`,
+  `Ctrl+Tab`/`Ctrl+Shift+Tab`, `Ctrl+F`/`Ctrl+H`, `Ctrl+P`/`Ctrl+Shift+P`,
+  `Ctrl+Z`/`Ctrl+Y`, `Ctrl+=`/`Ctrl+-`/`Ctrl+0`, `Ctrl+G`, `Ctrl+/`, `Alt+Z`,
+  `F11`, `F1`; “Keyboard shortcuts” dialoqu (4 dildə) və command palette-də yuxarı/aşağı
+  oxlarla seçim + `Enter` ilə işə salma.
+- **Enter ilə təsdiq (1.1)**: fayl/qlobal ad dialoqları, tab adının dəyişdirilməsi,
+  sətirə keçid, axtar/dəyişdir sahələri və fərdi simvol dialoqu `Enter` ilə təsdiqlənir.
+- **Sağ klik (1.2)**: tab başlığında sağ klik tab menyusunu açır; fayl explorer-də
+  fayl/qovluq və son fayllar üçün sağ klik kontekst menyusu (aç, adını dəyiş, sil /
+  siyahıdan çıxar) əlavə edilib.
+- **Fərdi toolbar simvolları (2.1.5)**: yeni `ToolbarCustomSymbol` modeli (simvol, ad,
+  kateqoriya, kursor mövqeyi), `AppSettingsController`-də
+  `stkpad_custom_toolbar_symbols` JSON prefs siyahısı, “Add custom symbol” dialoqu,
+  `DevToolbar`-da fərdi çip/ipucu və sağ klik/uzun basma ilə silinmə.
+- **UI təmizliyi (2.1.3)**: AppBar-da loqo plitəsi, aktiv tab adı və geniş ekran
+  düzeni; status barında `ColorScheme`/`AppThemeTokens` əsaslı pill-şəkilli klikləyən
+  göstəricilər (Ln/Col, read-only, highlight, diaqnostika, sətir sonu, encoding, dil).
+- **L10n**: 4 dildə (`az/tr/en/ru`) yeni açarlar — cəmi **323 açar**, tam parity;
+  `docs/LOCALIZATION_QA.md` yenilənib.
+- **Testlər**: yeni `test/platform/v11_windows_features_test.dart` (DesktopBridge,
+  WindowsFileAssociation komandaları, PowerShell skripti, custom symbol modeli və
+  prefs persistence, native runner yoxlamaları) — cəmi **203 test**; `flutter analyze`
+  təmizdir.
+
 ## [Unreleased] — PC (Windows / Linux / macOS) buraxılışı
 
 - `stkpad++` qovluğunda PC versiyası: `windows/` runner commit olunub (`STKPad++`

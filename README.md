@@ -21,10 +21,12 @@ Layihə artıq `stkpad-src.zip` daxilində deyil: bütün mənbə kodu birbaşa 
 - **Developer tools**: Base64, URL encode/decode, SHA-256/SHA-1/MD5, hex color picker.
 - **Diff**: iki açıq tab arasında LCS əsaslı sətir-sətir diff.
 - **Temalar**: Dark, Light, AMOLED, Monokai, Dracula. Bütün komponent rəngləri `ColorScheme` və `AppThemeTokens` (`ThemeExtension`) vasitəsilə gəlir; ekranlarda hardcoded hex rəng yoxdur.
-- **Lokalizasiya**: Azərbaycan, Türk, English, Русский (277 açar, tam parity).
+- **Lokalizasiya**: Azərbaycan, Türk, English, Русский (323 açar, tam parity).
+- **Klaviatura və masaüstü (v1.1)**: `Ctrl+S`/`Ctrl+Shift+S`/`Ctrl+Alt+S`, `Ctrl+N`/`Ctrl+O`/`Ctrl+W`, `Ctrl+Tab`, `Ctrl+F`/`Ctrl+H`, `Ctrl+P`, `Ctrl+Z`/`Ctrl+Y`, `Ctrl+=`/`Ctrl+-`/`Ctrl+0`, `Ctrl+G`, `Ctrl+/`, `Alt+Z` və `F11` tam ekran; `F1` və ya menyudan “Klaviatura qısa yolları” dialoqu; bütün dialoq sahələrində `Enter` ilə təsdiq; tab və fayl siyahısında sağ klik menyusu; “Birlikdə aç” (Open with) üçün `HKCU` səviyyəsində avtomatik qeydiyyat və `scripts/register_windows_open_with.ps1`; “Open with” ilə açılan fayl artıq işləyən pəncərədə yeni tab kimi açılır (tək nüsxə + `WM_COPYDATA`).
+- **Fərdi toolbar simvolları (v1.1)**: Developer toolbar-a öz simvolunuzu əlavə edin (simvol, ad/ipucu, kateqoriya, kursor mövqeyi — simvoldan sonra və ya cütün içində); fərdi simvollar `SharedPreferences`-də saxlanılır, sağ klik/uzun basma ilə silinir.
 - **Animasiyalı təcrübə**: animasiyalı splash (loqo/ad/şüar/versiya + irəliləyiş), splash → redaktor keçidi, səhifə keçidləri (`PageTransitionsTheme`), tema dəyişikliyi animasiyası, tab və folding/edit keçidləri. `MediaQuery.disableAnimations` (hərəkəti azaltma) tam dəstəklənir. Hərəkət token-ları: `AppMotion`. Qeyd: Windows-da `MediaQuery.disableAnimations` üçün əlillik ayarı yoxdursa animasiyalar standart işləyir.
 - **Session restore**: açıq tablar və redaktə parametrləri `SharedPreferences`-də saxlanılır.
-- **Versiya**: `1.0.0+1` (splash, About və `pubspec.yaml`-da sinxron).
+- **Versiya**: `1.1.0+2` (splash, About və `pubspec.yaml`-da sinxron).
 
 ## Texnologiyalar
 
@@ -50,7 +52,7 @@ Layihə artıq `stkpad-src.zip` daxilində deyil: bütün mənbə kodu birbaşa 
 ```bash
 flutter pub get
 flutter analyze --no-pub   # No issues found!
-flutter test --no-pub      # 195 test: unit + widget + PC/desktop + brend + release hüquqi yoxlamaları
+flutter test --no-pub      # 203 test: unit + widget + PC/desktop + brend + release hüquqi yoxlamaları
 ```
 
 Testlər `test/` qovluğundadır: `DevUtils`, `PathUtils`, `SearchReplacer`, `TextEncodingCodec`, formatter-lər (`JsonTools`, `MarkupFormatter`, `SqlFormatter`, `BracketDiagnostics`), sintaksis tokenizer/highlighter (`test/syntax/syntax_tokenizer_test.dart`), `EditorTab`, `line_diff`, `WorkspaceController`, `AppSettingsController`, SAF sənəd/icazə axını (`test/services/saf_document_test.dart`), PC platforma testləri (`test/platform/pc_platform_test.dart`: WebView dəstəyi matrisi, Windows/Linux HTML fallback-u, Markdown preview, masaüstü SafBridge fallback-i, `STKPad++` brend/repo yoxlaması, PC-də toxunmağa xas seçimlərin gizlədilməsi), lokalizasiya parity-si və tam tətbiq smoke widget testi. CI workflow-u (`build-apk.yml`) APK build-dən əvvəl `flutter analyze` və `flutter test` işlədir.
@@ -170,7 +172,7 @@ Android build üçün `scripts/prepare_android.sh` və `scripts/build_apk.sh` (v
 
 ## Lokalizasiya
 
-Bütün mətnlər `assets/l10n/{az,tr,en,ru}.json` fayllarındadır. Hazırda **277 açar** var və dörd dildə açar/placeholder parity tamdır (PC HTML fallback qeydi də daxil). Terminologiya qərarları və QA qeydləri: [`docs/LOCALIZATION_QA.md`](docs/LOCALIZATION_QA.md).
+Bütün mətnlər `assets/l10n/{az,tr,en,ru}.json` fayllarındadır. Hazırda **323 açar** var və dörd dildə açar/placeholder parity tamdır (PC HTML fallback qeydi, klaviatura qısayolları, fərdi simvollar və Windows inteqrasiyası mətnləri də daxil). Terminologiya qərarları və QA qeydləri: [`docs/LOCALIZATION_QA.md`](docs/LOCALIZATION_QA.md).
 
 ## Keyfiyyət və məlum məhdudiyyətlər
 
@@ -188,11 +190,11 @@ Tam analiz, aşkar edilmiş problemlər və onların həlli [`docs/ANALYSIS.md`]
 - PC uyğunlaşdırması: `PlatformCapabilities` ilə WebView dəstəyi yoxlanılır, Windows/Linux-da HTML preview mənbə fallback-i göstərir; `Settings`-də Android-ə xas icazə kartı gizlədilir və təkrar kart düzəldilib; Windows runner `STKPad++` adı, brend ikonu və 1360×860 ölçüsü ilə hazırlanıb; `.gitignore`-dan `/windows/` çıxarılıb.
 - Brendinq və PC mətnləri: tətbiq adı 4 dildə `STKPad++`-dır, “Mobile”/“mobil” mətnləri PC-yə uyğun təsvirlərlə əvəzlənib; Dart paketi `stkpad`, Windows icra faylı `stkpad.exe` (CMake, `Runner.rc`, `AppBrand.repoName = 'stkpad-plus-plus'`); Settings-də toxunmağa xas pinch-zoom və titrəmə seçimləri PC-də gizlədilir.
 - Windows release: `v*` teqi push olunanda `.github/workflows/build-windows.yml` GitHub Release yaradır (`STKPad++-PC-Windows-<teq>.zip` + `SHA256SUMS.txt`); APK release-i isə mobil repodan yayımlanır.
-- `flutter analyze`: 0 issue; `flutter test`: 195 test keçir.
+- `flutter analyze`: 0 issue; `flutter test`: 203 test keçir.
 
 Hələ də yalnız real mühitdə yoxlanıla bilən sahələr:
 
-- **Windows build (`flutter build windows --release`)** bu mühitdə (Visual Studio C++ workload / Windows SDK olmadığı üçün) işlədilə bilmədi; `windows/` runner və CMake faylları commit olunub, Dart tərəfi `flutter analyze` və 195 testlə yoxlanılıb. Build üçün yuxarıdakı “Tələblər”ə baxın.
+- **Windows build (`flutter build windows --release`)** bu mühitdə (Visual Studio C++ workload / Windows SDK olmadığı üçün) işlədilə bilmədi; `windows/` runner və CMake faylları commit olunub, Dart tərəfi `flutter analyze` və 203 testlə yoxlanılıb. Build üçün yuxarıdakı “Tələblər”ə baxın.
 - **APK build, native SAF/platform kanalı və intent handler, WebView, pinch-zoom, share** bu mühitdə (JDK/Android SDK/cihaz olmadığı üçün) kompilyasiya/real cihazda yoxlanılmayıb; Dart tərəfi fake körpü ilə unit/widget testlərlə əhatə olunub, CI workflow APK-nı build edir.
 - **HTML preview**: Windows/Linux-da canlı render və JS console yoxdur (mənbə görünüşü); real brauzer mühiti tələb olunur.
 - **Sintaksis yoxlaması tam parser deyil**: mötərizə/string/comment/regex balansı və Python girintisi yoxlanır, lakin dilin tam qrammatik/semantik analizi (tip yoxlaması, JS ASI və s.) əhatə olunmur.
@@ -222,7 +224,7 @@ Yayımdan əvvəl və açıq paylaşım üçün vacib sənədlər:
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) və
   [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — töhfə qaydaları və davranış
   kodeksi.
-- [`CHANGELOG.md`](CHANGELOG.md) — 1.0.0 buraxılış qeydləri və PC dəyişiklikləri.
+- [`CHANGELOG.md`](CHANGELOG.md) — 1.1.0 və 1.0.0 buraxılış qeydləri.
 - [`DISTRIBUTION.md`](DISTRIBUTION.md) — yayım modeli, PC və APK build, release
   checklist-i.
 

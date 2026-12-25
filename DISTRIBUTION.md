@@ -9,7 +9,7 @@ This document describes how STKPad++ is distributed as an open-source project, h
 | Source | Full Flutter/Dart source, assets, docs, scripts, CI workflow, committed `windows/` runner | This Git repository (root, no `src.zip`) |
 | PC build (CI) | `STKPad++-PC-Windows-<ref>.zip` artifact (whole Release folder incl. EXE, DLLs, `data\`) + `SHA256SUMS.txt` | GitHub Actions run artifacts (`Build STKPad++ PC (Windows)`), 30-day retention |
 | PC build (local) | `build\windows\x64\runner\Release\` folder (`stkpad.exe` + DLLs + `data\`), zipped for sharing | Built locally on Windows (or on a Windows CI runner); not committed |
-| GitHub Release (Windows PC) | Pushing a `v*` tag (e.g. `v1.0.0`) builds the Windows release and publishes it automatically | Repository **Releases** page (`STKPad++-PC-Windows-<tag>.zip` + `SHA256SUMS.txt`) |
+| GitHub Release (Windows PC) | Pushing a `v*` tag (e.g. `v1.1.0`) builds the Windows release and publishes it automatically | Repository **Releases** page (`STKPad++-PC-Windows-<tag>.zip` + `SHA256SUMS.txt`) |
 | CI preview APK | `STKPad++-release.apk` artifact (debug-signed, universal) | GitHub Actions run artifacts, 30-day retention |
 | GitHub Release (Android) | Published from the mobile repository `stkitclub/stkpad-plus-plus-mobile` on its `v*` tag | Mobile repository **Releases** page (`STKPad++-Mobile-release.apk` + `SHA256SUMS.txt`) |
 
@@ -17,9 +17,9 @@ Binary artifacts (`.apk`, `.aab`, `build/`, `dist/`) are **not committed** to th
 
 ## Versioning
 
-- App version: see `version:` in `pubspec.yaml` (`1.0.0+1` at the time of writing).
+- App version: see `version:` in `pubspec.yaml` (`1.1.0+2` at the time of writing).
 - Human-readable build label: `AppBrand.appVersion` and `AppBrand.buildNumber` in `lib/core/constants/app_brand.dart` (keep in sync with `pubspec.yaml`; enforced by `test/l10n/l10n_parity_test.dart` and `test/release/release_docs_test.dart`).
-- Before a release, update both values, update `CHANGELOG.md`/`README.md`, and tag the commit (e.g. `v1.0.0`).
+- Before a release, update both values, update `CHANGELOG.md`/`README.md`, and tag the commit (e.g. `v1.1.0`).
 
 ## Automated distribution via GitHub Actions
 
@@ -27,7 +27,7 @@ Binary artifacts (`.apk`, `.aab`, `build/`, `dist/`) are **not committed** to th
 
 Triggers:
 - push to `main` or `master`;
-- push of a tag starting with `v` (e.g. `v1.0.0`) — also publishes a GitHub Release;
+- push of a tag starting with `v` (e.g. `v1.1.0`) — also publishes a GitHub Release;
 - manual `workflow_dispatch`.
 
 What it does on `windows-latest`:
@@ -109,16 +109,16 @@ Then add the signing config to `android/app/build.gradle.kts` (or `build.gradle`
 
 ## Release checklist
 
-- [ ] `pubspec.yaml` version/build number bumped (current: `1.0.0+1`)
+- [ ] `pubspec.yaml` version/build number bumped (current: `1.1.0+2`)
 - [ ] `AppBrand.appVersion` / `AppBrand.buildNumber` match
-- [ ] `CHANGELOG.md` updated and tagged (e.g. `v1.0.0`)
+- [ ] `CHANGELOG.md` updated and tagged (e.g. `v1.1.0`)
 - [ ] `THIRD_PARTY_NOTICES.md` matches `pubspec.lock` (rerun `flutter pub deps --no-dev --style=compact` if dependencies changed)
 - [ ] `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `LICENSE` present and current (`test/release/release_docs_test.dart` enforces presence/version)
 - [ ] `dart format --output=none --set-exit-if-changed lib` (or `flutter format`)
 - [ ] `flutter analyze --no-pub` is clean
-- [ ] `flutter test --no-pub` passes (195 unit + widget + release tests)
+- [ ] `flutter test --no-pub` passes (203 unit + widget + release tests)
 - [ ] CI workflows are green and `STKPad++-PC-Windows` / `STKPad++-Release-APK` artifacts download
-- [ ] Tag pushed (`git tag v1.0.0 && git push origin v1.0.0`) so the **Releases** page shows `STKPad++-PC-Windows-v1.0.0.zip` + `SHA256SUMS.txt`
+- [ ] Tag pushed (`git tag v1.1.0 && git push origin v1.1.0`) so the **Releases** page shows `STKPad++-PC-Windows-v1.1.0.zip` + `SHA256SUMS.txt`
 - [ ] PC (Windows): `flutter build windows --release` succeeds on a machine with the Visual Studio C++ workload; the `Release` folder is zipped and smoke-tested (launch, open file, edit, Save, Save as, Markdown preview, settings/locale switch, workspace explorer)
 - [ ] Smoke-test on a physical Android device: launch, open file, edit, save, import/export, preview, settings/locale switch
 - [ ] Android APK release published from the mobile repository (`stkitclub/stkpad-plus-plus-mobile`)

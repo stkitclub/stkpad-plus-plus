@@ -152,7 +152,7 @@ void main() {
       expect(match, isNotNull, reason: 'pubspec version must use X.Y.Z+N');
       expect(match!.group(1), AppBrand.appVersion);
       expect(int.parse(match.group(2)!), AppBrand.buildNumber);
-      expect(AppBrand.appVersion, '1.0.0');
+      expect(AppBrand.appVersion, '1.1.0');
     });
   });
 }

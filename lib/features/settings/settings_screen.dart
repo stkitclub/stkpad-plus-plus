@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_brand.dart';
@@ -5,8 +7,10 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/l10n/app_settings_controller.dart';
 import '../../core/services/platform_capabilities.dart';
 import '../../core/services/saf_bridge.dart';
+import '../../core/services/windows_file_association.dart';
 import '../../core/theme/app_themes.dart';
 import '../about/about_screen.dart';
+import '../editor/widgets/custom_symbol_dialog.dart';
 import '../permissions/storage_permissions_screen.dart';
 
 /// Complete settings screen for language, themes, editor ergonomics, and customizable toolbar.
@@ -30,7 +34,8 @@ class SettingsScreen extends StatelessWidget {
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-              child: Column(
+              child: SingleChildScrollView(
+                child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -87,6 +92,62 @@ class SettingsScreen extends StatelessWidget {
                       );
                     }).toList(),
                   ),
+                  if (settings.customSymbols.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    Text(
+                      l10n.tr('toolbar.customSection'),
+                      style: Theme.of(ctx).textTheme.labelMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: settings.customSymbols.map((entry) {
+                        return InputChip(
+                          label: Text(
+                            entry.symbol,
+                            style: const TextStyle(
+                              fontFamily: 'monospace',
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          tooltip: entry.tooltip,
+                          deleteButtonTooltipMessage: l10n.tr('toolbar.remove'),
+                          onDeleted: () async {
+                            await settings
+                                .removeCustomToolbarSymbol(entry.symbol);
+                            setSheetState(() {});
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton.icon(
+                      onPressed: () async {
+                        final entry = await showAddCustomSymbolDialog(
+                          ctx,
+                          settings: settings,
+                        );
+                        if (entry == null) return;
+                        final added = await settings.addCustomToolbarSymbol(entry);
+                        if (!ctx.mounted) return;
+                        setSheetState(() {});
+                        if (!added) {
+                          ScaffoldMessenger.of(ctx).showSnackBar(
+                            SnackBar(
+                              content:
+                                  Text(l10n.tr('toolbar.symbolExists')),
+                            ),
+                          );
+                        }
+                      },
+                      icon: const Icon(Icons.add_rounded, size: 18),
+                      label: Text(l10n.tr('toolbar.addCustom')),
+                    ),
+                  ),
                   const SizedBox(height: 16),
                   FilledButton(
                     onPressed: () async {
@@ -96,6 +157,7 @@ class SettingsScreen extends StatelessWidget {
                     child: Text(l10n.tr('common.apply')),
                   ),
                 ],
+                ),
               ),
             ),
           );
@@ -267,6 +329,14 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
           ),
+          // Per-user Windows "Open with" integration (registration is done
+          // automatically at launch; this card lets the user re-run it).
+          if (Platform.isWindows) ...[
+            const SizedBox(height: 20),
+            _SectionLabel(text: l10n.tr('settings.windowsIntegration')),
+            const SizedBox(height: 8),
+            const _WindowsIntegrationCard(),
+          ],
           const SizedBox(height: 12),
           // Storage permissions are an Android-only concept; the PC build
           // relies on native file dialogs and needs no runtime permissions.
@@ -318,6 +388,86 @@ class _SectionLabel extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(left: 4),
       child: Text(text, style: theme.textTheme.labelSmall),
+    );
+  }
+}
+
+/// Windows-only card that shows whether STKPad++ is registered in the
+/// per-user "Open with" list and lets the user (re)register it.
+class _WindowsIntegrationCard extends StatefulWidget {
+  const _WindowsIntegrationCard();
+
+  @override
+  State<_WindowsIntegrationCard> createState() =>
+      _WindowsIntegrationCardState();
+}
+
+class _WindowsIntegrationCardState extends State<_WindowsIntegrationCard> {
+  bool? _registered;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final registered = await WindowsFileAssociation.isRegistered(
+      executablePath: Platform.resolvedExecutable,
+    );
+    if (mounted) setState(() => _registered = registered);
+  }
+
+  Future<void> _register() async {
+    setState(() => _busy = true);
+    final ok = await WindowsFileAssociation.register(
+      executablePath: Platform.resolvedExecutable,
+    );
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _registered = ok;
+    });
+    final l10n = AppLocalizations.of(context);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          l10n.tr(ok ? 'settings.openWithDone' : 'settings.openWithFailed'),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final registered = _registered;
+    return Card(
+      child: ListTile(
+        leading: Icon(
+          registered == true
+              ? Icons.check_circle_outline_rounded
+              : Icons.app_registration_rounded,
+          color: registered == true ? scheme.primary : scheme.onSurfaceVariant,
+        ),
+        title: Text(l10n.tr('settings.openWith')),
+        subtitle: Text(
+          l10n.tr('settings.openWithSubtitle'),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        trailing: _busy
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : FilledButton.tonal(
+                onPressed: _register,
+                child: Text(l10n.tr('common.apply')),
+              ),
+      ),
     );
   }
 }

@@ -2,13 +2,18 @@
 #define RUNNER_FLUTTER_WINDOW_H_
 
 #include <flutter/dart_project.h>
+#include <flutter/encodable_value.h>
 #include <flutter/flutter_view_controller.h>
+#include <flutter/method_channel.h>
 
 #include <memory>
+#include <string>
+#include <vector>
 
 #include "win32_window.h"
 
-// A window that does nothing but host a Flutter view.
+// A window that hosts a Flutter view and exposes a small platform channel
+// (`stkpad/platform`) for file-open forwarding and borderless full screen.
 class FlutterWindow : public Win32Window {
  public:
   // Creates a new FlutterWindow hosting a Flutter view running |project|.
@@ -23,11 +28,30 @@ class FlutterWindow : public Win32Window {
                          LPARAM const lparam) noexcept override;
 
  private:
+  // Applies the borderless full-screen state and remembers the window
+  // placement so leaving full screen restores the previous geometry.
+  void SetFullscreen(bool fullscreen);
+
+  // Queues file paths delivered by another instance ("Open with" while the
+  // app is already running) and forwards them to Dart when a handler is ready.
+  void EnqueueIncomingFiles(const std::vector<std::string>& files);
+
   // The project to run.
   flutter::DartProject project_;
 
   // The Flutter instance hosted by this window.
   std::unique_ptr<flutter::FlutterViewController> flutter_controller_;
+
+  // Platform channel to the Dart side.
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> channel_;
+
+  // File paths received before Dart drained the queue.
+  std::vector<std::string> pending_files_;
+
+  // Full-screen state and the placement saved before entering full screen.
+  bool fullscreen_ = false;
+  LONG_PTR saved_style_ = 0;
+  WINDOWPLACEMENT saved_placement_{};
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_
