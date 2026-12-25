@@ -77,12 +77,11 @@ Testlər `test/` qovluğundadır: `DevUtils`, `PathUtils`, `SearchReplacer`, `Te
 ### 1. Repozitoriyanı klonla
 
 ```bash
-git clone https://github.com/<owner>/stkpad-plus-plus-mobile.git stkpad++
+git clone https://github.com/stkitclub/stkpad-plus-plus-pc.git stkpad++
 cd stkpad++
-git remote set-url origin https://github.com/<owner>/<pc-repo>.git   # öz PC repo URL-inlə
 ```
 
-> Qeyd: bu qovluq (`stkpad++`) ayrıca PC repozitoriyası kimi nəzərdə tutulub; mənbə mobil repo-dan (`stkpad-plus-plus-mobile`, `v1.0.0`) götürülüb.
+> Qeyd: bu qovluq (`stkpad++`) ayrıca PC repozitoriyasıdır — <https://github.com/stkitclub/stkpad-plus-plus-pc>; mənbə mobil repo-dan (`stkpad-plus-plus-mobile`, `v1.0.0`) götürülüb.
 
 ### 2. Asılılıqları hazırla
 
