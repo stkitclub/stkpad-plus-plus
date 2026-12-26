@@ -86,6 +86,9 @@ jobs:
           - Requires Windows 10/11 (64-bit); no installer, no admin rights, no network access."
           if gh release view "${TAG}" >/dev/null 2>&1; then
             gh release upload "${TAG}" "${ZIP}" dist/SHA256SUMS.txt --clobber
+            # A release left as a draft by an earlier interrupted run must be
+            # published, otherwise it stays invisible on the Releases page.
+            gh release edit "${TAG}" --draft=false --latest
           else
             gh release create "${TAG}" \
               "${ZIP}" \
