@@ -128,16 +128,16 @@ void main() {
       expect(privacy, contains('1.2.0'));
     });
 
-    test('Android build scripts never request the INTERNET permission', () {
-      for (final path in [
-        'scripts/prepare_android.sh',
-        '.github/workflows/build-apk.yml',
-      ]) {
-        final script = _read(path);
-        expect(script.toLowerCase(), isNot(contains('permission.internet')),
-            reason: '$path must keep the app offline');
-        expect(script, contains('android.permission.MANAGE_EXTERNAL_STORAGE'));
-      }
+    test('Android scaffold scripts never request the INTERNET permission', () {
+      // The PC repository ships only the Windows release workflow; Android
+      // release builds live in the mobile repository. The local scaffold
+      // script that remains here must keep the app offline.
+      expect(File('.github/workflows/build-apk.yml').existsSync(), isFalse,
+          reason: 'PC repository must not publish Android releases');
+      final script = _read('scripts/prepare_android.sh');
+      expect(script.toLowerCase(), isNot(contains('permission.internet')),
+          reason: 'scripts/prepare_android.sh must keep the app offline');
+      expect(script, contains('android.permission.MANAGE_EXTERNAL_STORAGE'));
     });
 
     test('README links every legal/community document', () {

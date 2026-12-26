@@ -125,7 +125,8 @@ void main() {
       expect(cmake, contains('set(BINARY_NAME "stkpad")'));
     });
 
-    test('Windows workflow publishes a GitHub Release; APK stays CI-only', () {
+    test('Windows workflow publishes a GitHub Release; PC repo stays Windows-only',
+        () {
       final windows =
           File('.github/workflows/build-windows.yml').readAsStringSync();
       expect(windows, contains('refs/tags/v'));
@@ -133,9 +134,8 @@ void main() {
       expect(windows, contains(r'dist\STKPad++-PC-Windows-'));
       expect(windows, contains('SHA256SUMS.txt'));
       expect(windows, contains('contents: write'));
-      final apk = File('.github/workflows/build-apk.yml').readAsStringSync();
-      expect(apk, isNot(contains('gh release')));
-      expect(apk, isNot(contains('contents: write')));
+      // Android APK releases are published only from the mobile repository.
+      expect(File('.github/workflows/build-apk.yml').existsSync(), isFalse);
     });
   });
 
