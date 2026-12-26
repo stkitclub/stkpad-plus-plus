@@ -32,6 +32,13 @@ jobs:
       - name: Fetch Dart packages
         run: flutter pub get
 
+      - name: Analyze and test shared core package
+        working-directory: packages/stkpad_core
+        run: |
+          dart pub get
+          dart analyze
+          dart test
+
       - name: Static analysis and tests
         run: |
           flutter analyze --no-pub
