@@ -116,7 +116,7 @@ Then add the signing config to `android/app/build.gradle.kts` (or `build.gradle`
 - [ ] `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `LICENSE` present and current (`test/release/release_docs_test.dart` enforces presence/version)
 - [ ] `dart format --output=none --set-exit-if-changed lib` (or `flutter format`)
 - [ ] `flutter analyze --no-pub` is clean
-- [ ] `flutter test --no-pub` passes (218 unit + widget + release tests)
+- [ ] `flutter test --no-pub` passes (225 unit + widget + release tests)
 - [ ] CI workflows are green and `STKPad++-PC-Windows` / `STKPad++-Release-APK` artifacts download
 - [ ] Tag pushed (`git tag v1.1.0 && git push origin v1.1.0`) so the **Releases** page shows `STKPad++-PC-Windows-v1.1.0.zip` + `SHA256SUMS.txt`
 - [ ] PC (Windows): `flutter build windows --release` succeeds on a machine with the Visual Studio C++ workload; the `Release` folder is zipped and smoke-tested (launch, open file, edit, Save, Save as, Markdown preview, settings/locale switch, workspace explorer)
