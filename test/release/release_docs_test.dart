@@ -156,27 +156,27 @@ void main() {
       }
     });
 
-    test('all four locales hold the documented 394 keys', () {
+    test('all four locales hold the documented 399 keys', () {
       expect(AppBrand.supportedLocales, ['az', 'tr', 'en', 'ru']);
       for (final lang in AppBrand.supportedLocales) {
         final decoded =
             json.decode(_read('assets/l10n/$lang.json')) as Map<String, dynamic>;
-        expect(_flatten(decoded).length, 394, reason: '$lang.json key count');
+        expect(_flatten(decoded).length, 399, reason: '$lang.json key count');
       }
-      expect(_read('README.md'), contains('394'));
-      expect(_read('docs/LOCALIZATION_QA.md'), contains('394'));
+      expect(_read('README.md'), contains('399'));
+      expect(_read('docs/LOCALIZATION_QA.md'), contains('399'));
     });
 
     test('README and DISTRIBUTION document the release checks', () {
       final readme = _read('README.md');
-      expect(readme, contains('225 test'));
+      expect(readme, contains('232 test'));
       expect(readme, contains('Versiya'));
       expect(readme, contains('github.com/stkitclub/stkpad-plus-plus'));
       expect(readme, isNot(contains('stkpad-plus-plus-pc')));
       final distribution = _read('DISTRIBUTION.md');
       expect(distribution, contains('1.2.0+3'));
       expect(distribution, contains('THIRD_PARTY_NOTICES.md'));
-      expect(distribution, contains('225 unit + widget + release tests'));
+      expect(distribution, contains('232 unit + widget + release tests'));
       expect(distribution, contains('stkpad.exe'));
       expect(distribution, isNot(contains('stkpad_mobile')));
     });
