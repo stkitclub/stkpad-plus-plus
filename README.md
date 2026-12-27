@@ -21,13 +21,13 @@ Layihə artıq `stkpad-src.zip` daxilində deyil: bütün mənbə kodu birbaşa 
 - **Developer tools**: Base64, URL encode/decode, SHA-256/SHA-1/MD5, hex color picker.
 - **Diff**: iki açıq tab arasında LCS əsaslı sətir-sətir diff.
 - **Temalar**: Dark, Light, AMOLED, Monokai, Dracula. Bütün komponent rəngləri `ColorScheme` və `AppThemeTokens` (`ThemeExtension`) vasitəsilə gəlir; ekranlarda hardcoded hex rəng yoxdur.
-- **Lokalizasiya**: Azərbaycan, Türk, English, Русский (415 açar, tam parity).
+- **Lokalizasiya**: Azərbaycan, Türk, English, Русский (420 açar, tam parity).
 - **Klaviatura və masaüstü (v1.1)**: `Ctrl+S`/`Ctrl+Shift+S`/`Ctrl+Alt+S`, `Ctrl+N`/`Ctrl+O`/`Ctrl+W`, `Ctrl+Tab`, `Ctrl+F`/`Ctrl+H`, `Ctrl+P`, `Ctrl+Z`/`Ctrl+Y`, `Ctrl+=`/`Ctrl+-`/`Ctrl+0`, `Ctrl+G`, `Ctrl+/`, `Alt+Z` və `F11` tam ekran; `F1` və ya menyudan “Klaviatura qısa yolları” dialoqu; bütün dialoq sahələrində `Enter` ilə təsdiq; tab və fayl siyahısında sağ klik menyusu; “Birlikdə aç” (Open with) üçün `HKCU` səviyyəsində avtomatik qeydiyyat və `scripts/register_windows_open_with.ps1`; “Open with” ilə açılan fayl artıq işləyən pəncərədə yeni tab kimi açılır (tək nüsxə + `WM_COPYDATA`).
 - **Fərdi toolbar simvolları (v1.1)**: Developer toolbar-a öz simvolunuzu əlavə edin (simvol, ad/ipucu, kateqoriya, kursor mövqeyi — simvoldan sonra və ya cütün içində); fərdi simvollar `SharedPreferences`-də saxlanılır, sağ klik/uzun basma ilə silinir.
 - **Animasiyalı təcrübə**: animasiyalı splash (loqo/ad/şüar/versiya + irəliləyiş), splash → redaktor keçidi, səhifə keçidləri (`PageTransitionsTheme`), tema dəyişikliyi animasiyası, tab və folding/edit keçidləri. `MediaQuery.disableAnimations` (hərəkəti azaltma) tam dəstəklənir. Hərəkət token-ları: `AppMotion`. Qeyd: Windows-da `MediaQuery.disableAnimations` üçün əlillik ayarı yoxdursa animasiyalar standart işləyir.
 - **Session restore**: açıq tablar və redaktə parametrləri `SharedPreferences`-də saxlanılır.
 - **Masaüstü inteqrasiyası (v1.3, PC)**: Explorer-dən pəncərəyə sürüşdürüb buraxılan (drag & drop) fayllar yeni tablarda açılır; `stkpad.exe --goto fayl:setir[:sutun]` əmri faylı açıb kursoru həmin mövqeyə qoyur; pəncərənin ölçüsü, mövqeyi və maksimallaşdırma vəziyyəti `%LOCALAPPDATA%\STKPad++\window_state.txt`-də yadda saxlanılır və növbəti işə salınmada bərpa olunur; `scripts/install_windows.ps1` istifadəçi səviyyəsində quraşdırma (Start menyu qısayolu + Open with qeydiyyatı) və `-Uninstall` dəstəkləyir.
-- **Versiya**: `1.2.0+3` (splash, About və `pubspec.yaml`-da sinxron).
+- **Versiya**: `1.3.0+4` (splash, About və `pubspec.yaml`-da sinxron).
 
 ## Texnologiyalar
 
@@ -176,7 +176,7 @@ Android build üçün `scripts/prepare_android.sh` və `scripts/build_apk.sh` (v
 
 ## Lokalizasiya
 
-Bütün mətnlər `assets/l10n/{az,tr,en,ru}.json` fayllarındadır. Hazırda **415 açar** var və dörd dildə açar/placeholder parity tamdır (PC HTML fallback qeydi, klaviatura qısayolları, fərdi simvollar və Windows inteqrasiyası mətnləri də daxil). Terminologiya qərarları və QA qeydləri: [`docs/LOCALIZATION_QA.md`](docs/LOCALIZATION_QA.md).
+Bütün mətnlər `assets/l10n/{az,tr,en,ru}.json` fayllarındadır. Hazırda **420 açar** var və dörd dildə açar/placeholder parity tamdır (PC HTML fallback qeydi, klaviatura qısayolları, fərdi simvollar və Windows inteqrasiyası mətnləri də daxil). Terminologiya qərarları və QA qeydləri: [`docs/LOCALIZATION_QA.md`](docs/LOCALIZATION_QA.md).
 
 ## Keyfiyyət və məlum məhdudiyyətlər
 
