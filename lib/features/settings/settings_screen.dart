@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_brand.dart';
+import '../../core/encoding/text_encodings.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/l10n/app_settings_controller.dart';
 import '../../core/services/platform_capabilities.dart';
@@ -282,6 +283,57 @@ class SettingsScreen extends StatelessWidget {
                   title: Text(l10n.tr('phase3.autoClosePairs')),
                   value: settings.autoClosePairs,
                   onChanged: settings.setAutoClosePairs,
+                ),
+                const Divider(),
+                SwitchListTile(
+                  title: Text(l10n.tr('settings.formatOnSave')),
+                  subtitle: Text(l10n.tr('settings.formatOnSaveSubtitle')),
+                  value: settings.formatOnSave,
+                  onChanged: settings.setFormatOnSave,
+                ),
+                const Divider(),
+                ListTile(
+                  title: Text(l10n.tr('settings.defaultLineEnding')),
+                  subtitle: DropdownButton<String>(
+                    value: settings.defaultLineEnding,
+                    isExpanded: true,
+                    underline: const SizedBox.shrink(),
+                    items: AppSettingsController.allowedLineEndings
+                        .map(
+                          (ending) => DropdownMenuItem(
+                            value: ending,
+                            child: Text(
+                              ending == 'CRLF'
+                                  ? l10n.tr('settings.lineEndingCrlf')
+                                  : l10n.tr('settings.lineEndingLf'),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (v) {
+                      if (v != null) settings.setDefaultLineEnding(v);
+                    },
+                  ),
+                ),
+                const Divider(),
+                ListTile(
+                  title: Text(l10n.tr('settings.defaultEncoding')),
+                  subtitle: DropdownButton<AppEncoding>(
+                    value: settings.defaultEncoding,
+                    isExpanded: true,
+                    underline: const SizedBox.shrink(),
+                    items: AppEncoding.values
+                        .map(
+                          (enc) => DropdownMenuItem(
+                            value: enc,
+                            child: Text(l10n.tr(enc.l10nKey)),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (v) {
+                      if (v != null) settings.setDefaultEncoding(v);
+                    },
+                  ),
                 ),
                 // Pinch-to-zoom and haptic feedback are touch-only features;
                 // hide them on desktop PCs where they have no effect.

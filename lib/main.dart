@@ -18,7 +18,7 @@ Future<void> main(List<String> args) async {
   final settings = AppSettingsController();
   await settings.loadSaved();
 
-  final workspace = WorkspaceController();
+  final workspace = WorkspaceController(settings: settings);
   await workspace.initialize(restoreSession: settings.restoreSession);
 
   // Desktop file-open plumbing:
