@@ -230,6 +230,32 @@ class EditorTab {
     }
   }
 
+  /// Moves the caret to the 1-based [line] and [column] without editing the
+  /// text or changing the dirty state. Out-of-range positions are clamped to
+  /// the nearest valid line/column.
+  void jumpToLine(int line, {int column = 1}) {
+    final text = controller.text;
+    final targetLine = line < 1 ? 1 : line;
+    var lineStart = 0;
+    for (var current = 1; current < targetLine; current++) {
+      final nl = text.indexOf('\n', lineStart);
+      if (nl == -1) break;
+      lineStart = nl + 1;
+    }
+    var lineEnd = text.indexOf('\n', lineStart);
+    if (lineEnd == -1) lineEnd = text.length;
+    if (lineEnd > lineStart && text.codeUnitAt(lineEnd - 1) == 0x0D) {
+      lineEnd--;
+    }
+    final safeColumn = column < 1 ? 1 : column;
+    final offset = (lineStart + safeColumn - 1).clamp(lineStart, lineEnd);
+    foldedStartLines.remove(targetLine - 1);
+    controller.value = controller.value.copyWith(
+      selection: TextSelection.collapsed(offset: offset),
+      composing: TextRange.empty,
+    );
+  }
+
   void insertSnippet(String snippet) {
     if (isReadOnly) return;
     final val = controller.value;

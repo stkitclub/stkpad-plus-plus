@@ -11,6 +11,7 @@ import 'core/l10n/app_settings_controller.dart';
 import 'core/services/desktop_bridge.dart';
 import 'core/services/windows_file_association.dart';
 import 'core/services/workspace_controller.dart';
+import 'core/tools/goto_argument.dart';
 import 'features/splash/app_root.dart';
 
 Future<void> main(List<String> args) async {
@@ -27,6 +28,14 @@ Future<void> main(List<String> args) async {
   // * A second launch while STKPad++ is already running forwards files through
   //   the native `stkpad/platform` channel (WM_COPYDATA -> `openFiles`).
   DesktopBridge.install(onOpenFiles: workspace.openLocalFiles);
+  // `--goto path:line[:col]` opens the file and places the caret there.
+  final gotoTarget = GotoArgument.parse(args);
+  if (gotoTarget != null) {
+    final tab = await workspace.openLocalFile(gotoTarget.path);
+    if (tab != null) {
+      tab.jumpToLine(gotoTarget.line, column: gotoTarget.column);
+    }
+  }
   final launchFiles = DesktopBridge.existingFilesFromArgs(args);
   if (launchFiles.isNotEmpty) {
     await workspace.openLocalFiles(launchFiles);

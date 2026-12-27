@@ -70,7 +70,25 @@ flutter test --no-pub
 flutter build windows --release
 ```
 
-Output: `build\windows\x64\runner\Release\` containing `stkpad.exe`, `flutter_windows.dll`, the plugin DLLs and `data\`. Zip the **whole folder** to distribute; a standalone installer (MSIX/MSI) is not included. `flutter run -d windows` starts a debug build.
+Output: `build\windows\x64\runner\Release\` containing `stkpad.exe`, `flutter_windows.dll`, the plugin DLLs and `data\`. Zip the **whole folder** to distribute; for local per-user installation use the bundled `scripts\install_windows.ps1` script described below. `flutter run -d windows` starts a debug build.
+
+### Per-user Windows install script
+
+`scripts\install_windows.ps1` installs the portable build for the current user without administrator rights (no MSIX/MSI tooling required):
+
+```powershell
+# Install from the local Release build (default source) or from a release ZIP:
+powershell -ExecutionPolicy Bypass -File scripts\install_windows.ps1
+powershell -ExecutionPolicy Bypass -File scripts\install_windows.ps1 -Source "dist\STKPad++-PC-Windows-v1.3.0.zip"
+# Custom location, skip shortcuts or file associations:
+powershell -ExecutionPolicy Bypass -File scripts\install_windows.ps1 -InstallDir "D:\Apps\STKPad++" -NoShortcut -NoAssociations
+# Remove files, the Start Menu shortcut and the Open-with registration:
+powershell -ExecutionPolicy Bypass -File scripts\install_windows.ps1 -Uninstall
+```
+
+The script copies the Release folder (or extracts the ZIP) into `%LOCALAPPDATA%\Programs\STKPad++`, creates a Start Menu shortcut and calls `scripts\register_windows_open_with.ps1 -ExePath <installed exe>`. Uninstalling removes the shortcut, the install folder and the `HKCU` Open-with registration.
+
+The Windows runner also supports files dropped onto the window from Explorer (`WM_DROPFILES`), `stkpad.exe --goto file:line[:column]` to open a file at a position, and remembers the window geometry in `%LOCALAPPDATA%\STKPad++\window_state.txt`.
 
 A Windows CI workflow is included at `.github/workflows/build-windows.yml`: on push/manual run it runs `flutter analyze`, `flutter test`, `flutter build windows --release`, zips the Release folder and uploads the **`STKPad++-PC-Windows`** artifact (with `SHA256SUMS.txt`). On a `v*` tag it also publishes the GitHub Release with the ZIP and checksum. It needs no local Visual Studio installation.
 
@@ -116,16 +134,17 @@ Then add the signing config to `android/app/build.gradle.kts` (or `build.gradle`
 - [ ] `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `LICENSE` present and current (`test/release/release_docs_test.dart` enforces presence/version)
 - [ ] `dart format --output=none --set-exit-if-changed lib` (or `flutter format`)
 - [ ] `flutter analyze --no-pub` is clean
-- [ ] `flutter test --no-pub` passes (297 unit + widget + release tests)
+- [ ] `flutter test --no-pub` passes (310 unit + widget + release tests)
 - [ ] CI workflows are green and `STKPad++-PC-Windows` / `STKPad++-Release-APK` artifacts download
 - [ ] Tag pushed (`git tag v1.1.0 && git push origin v1.1.0`) so the **Releases** page shows `STKPad++-PC-Windows-v1.1.0.zip` + `SHA256SUMS.txt`
-- [ ] PC (Windows): `flutter build windows --release` succeeds on a machine with the Visual Studio C++ workload; the `Release` folder is zipped and smoke-tested (launch, open file, edit, Save, Save as, Markdown preview, settings/locale switch, workspace explorer)
+- [ ] PC (Windows): `flutter build windows --release` succeeds on a machine with the Visual Studio C++ workload; the `Release` folder is zipped and smoke-tested (launch, open file, edit, Save, Save as, Markdown preview, settings/locale switch, workspace explorer, drag & drop open, `--goto file:line:col`, window geometry restore, `scripts\install_windows.ps1` install/uninstall)
 - [ ] Smoke-test on a physical Android device: launch, open file, edit, save, import/export, preview, settings/locale switch
 - [ ] Android APK release published from the mobile repository (`stkitclub/stkpad-plus-plus-mobile`)
 
 ## Platform notes
 
 - PC (Windows/Linux/macOS): files are opened with the native file dialog and saved in place via their absolute path; untitled tabs save into `Documents/STKPadWorkspace`, and “Save as” opens the native save dialog. Markdown preview is native; HTML preview falls back to source on Windows/Linux because `webview_flutter` has no implementation there. `Share.shareXFiles` fallback is only meaningful on platforms with share support (Android/iOS/macOS); on Windows the native save dialog is the primary path.
+- Windows shell integration: Explorer drag & drop opens dropped files as tabs, `--goto file:line[:column]` jumps to a position on first launch, and the normal window size/position/maximized state is stored per user in `%LOCALAPPDATA%\STKPad++\window_state.txt`. Off-screen or too-small saved geometry is ignored.
 - Android workspace path: prefers `/storage/emulated/0/Download/STKPadWorkspace`, automatically falls back to app documents if scoped storage blocks direct writes.
 - Android file import/export uses the Storage Access Framework via `stkpad/platform`; other platforms use `file_picker`.
 - No network permission or backend is required; the editor is offline-first. The Windows runner uses only local file/registry APIs from Flutter and its plugins; no telemetry or network calls are made by app code.

@@ -3,7 +3,10 @@
 #include <flutter/flutter_engine.h>
 #include <flutter/standard_method_codec.h>
 #include <flutter_windows.h>
+#include <shellapi.h>
 
+#include <filesystem>
+#include <fstream>
 #include <optional>
 #include <string>
 #include <vector>
@@ -37,6 +40,13 @@ FlutterWindow::~FlutterWindow() { channel_.reset(); }
 bool FlutterWindow::OnCreate() {
   if (!Win32Window::OnCreate()) {
     return false;
+  }
+
+  // Restore the persisted window geometry and accept files dropped from
+  // Explorer anywhere on the window.
+  RestoreWindowPlacement();
+  if (HWND hwnd = GetHandle()) {
+    ::DragAcceptFiles(hwnd, TRUE);
   }
 
   RECT frame = GetClientArea();
@@ -94,6 +104,12 @@ bool FlutterWindow::OnCreate() {
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
     this->Show();
+    if (start_maximized_) {
+      if (HWND hwnd = GetHandle()) {
+        ::ShowWindow(hwnd, SW_SHOWMAXIMIZED);
+      }
+      start_maximized_ = false;
+    }
   });
 
   // Flutter can complete the first frame before the "show window" callback is
@@ -105,12 +121,63 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  SaveWindowPlacement();
   channel_.reset();
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
   }
 
   Win32Window::OnDestroy();
+}
+
+std::wstring FlutterWindow::WindowStatePath() const {
+  wchar_t buffer[MAX_PATH];
+  DWORD length = ::GetEnvironmentVariableW(L"LOCALAPPDATA", buffer, MAX_PATH);
+  if (length == 0 || length >= MAX_PATH) {
+    length = ::GetEnvironmentVariableW(L"APPDATA", buffer, MAX_PATH);
+    if (length == 0 || length >= MAX_PATH) return std::wstring();
+  }
+  std::wstring dir = std::wstring(buffer, length) + L"\\STKPad++";
+  ::CreateDirectoryW(dir.c_str(), nullptr);
+  return dir + L"\\window_state.txt";
+}
+
+void FlutterWindow::RestoreWindowPlacement() {
+  HWND hwnd = GetHandle();
+  if (!hwnd) return;
+  const std::wstring path = WindowStatePath();
+  if (path.empty()) return;
+  std::ifstream in(std::filesystem::path(path));
+  if (!in) return;
+  int x = 0, y = 0, width = 0, height = 0, maximized = 0;
+  if (!(in >> x >> y >> width >> height >> maximized)) return;
+  if (width < 600 || height < 400) return;
+  RECT rect{x, y, x + width, y + height};
+  // Never restore a window that is completely off-screen (e.g. a detached
+  // monitor was removed since the geometry was saved).
+  if (::MonitorFromRect(&rect, MONITOR_DEFAULTTONULL) == nullptr) return;
+  ::SetWindowPos(hwnd, nullptr, x, y, width, height,
+                 SWP_NOZORDER | SWP_NOACTIVATE);
+  start_maximized_ = maximized != 0;
+}
+
+void FlutterWindow::SaveWindowPlacement() {
+  if (fullscreen_) return;
+  HWND hwnd = GetHandle();
+  if (!hwnd) return;
+  const std::wstring path = WindowStatePath();
+  if (path.empty()) return;
+  WINDOWPLACEMENT placement{};
+  placement.length = sizeof(placement);
+  if (!::GetWindowPlacement(hwnd, &placement)) return;
+  const RECT& rect = placement.rcNormalPosition;
+  const int width = rect.right - rect.left;
+  const int height = rect.bottom - rect.top;
+  if (width < 600 || height < 400) return;
+  std::ofstream out(std::filesystem::path(path), std::ios::trunc);
+  if (!out) return;
+  out << rect.left << ' ' << rect.top << ' ' << width << ' ' << height << ' '
+      << (placement.showCmd == SW_SHOWMAXIMIZED ? 1 : 0);
 }
 
 void FlutterWindow::EnqueueIncomingFiles(
@@ -176,6 +243,32 @@ LRESULT
 FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
                               WPARAM const wparam,
                               LPARAM const lparam) noexcept {
+  // Files dropped from Explorer open as tabs in the running window.
+  if (message == WM_DROPFILES) {
+    HDROP drop = reinterpret_cast<HDROP>(wparam);
+    if (drop != nullptr) {
+      const UINT count = ::DragQueryFileW(drop, 0xFFFFFFFF, nullptr, 0);
+      std::vector<std::string> files;
+      for (UINT i = 0; i < count; i++) {
+        const UINT length = ::DragQueryFileW(drop, i, nullptr, 0);
+        if (length == 0) continue;
+        std::wstring path(static_cast<size_t>(length) + 1, L'\0');
+        ::DragQueryFileW(drop, i, path.data(), length + 1);
+        path.resize(length);
+        const DWORD attrs = ::GetFileAttributesW(path.c_str());
+        if (attrs == INVALID_FILE_ATTRIBUTES ||
+            (attrs & FILE_ATTRIBUTE_DIRECTORY) != 0) {
+          continue;
+        }
+        files.push_back(WideToUtf8(path));
+      }
+      ::DragFinish(drop);
+      EnqueueIncomingFiles(files);
+      return TRUE;
+    }
+    return FALSE;
+  }
+
   // A second launch ("Open with" on an already running app) forwards file
   // paths to this window through WM_COPYDATA.
   if (message == WM_COPYDATA) {
@@ -213,6 +306,9 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   switch (message) {
     case WM_FONTCHANGE:
       flutter_controller_->engine()->ReloadSystemFonts();
+      break;
+    case WM_EXITSIZEMOVE:
+      SaveWindowPlacement();
       break;
   }
 

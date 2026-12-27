@@ -63,11 +63,17 @@ class DesktopBridge {
   /// Switches (`--foo`), directories and missing paths are ignored, so the
   /// same code works for `flutter run` debug flags and Windows "Open with".
   static List<String> existingFilesFromArgs(Iterable<String> args) {
+    final list = args.toList(growable: false);
     final files = <String>[];
-    for (final raw in args) {
-      final arg = raw.trim();
+    for (var i = 0; i < list.length; i++) {
+      final arg = list[i].trim();
       if (arg.isEmpty || arg.startsWith('-')) continue;
       if (arg.startsWith('--')) continue;
+      // Never treat the value of a switch as a file argument.
+      if (i > 0 && (list[i - 1].trim() == '--goto' ||
+          list[i - 1].trim().startsWith('--goto='))) {
+        continue;
+      }
       try {
         if (File(arg).existsSync()) files.add(arg);
       } catch (_) {

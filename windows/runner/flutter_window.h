@@ -36,6 +36,12 @@ class FlutterWindow : public Win32Window {
   // app is already running) and forwards them to Dart when a handler is ready.
   void EnqueueIncomingFiles(const std::vector<std::string>& files);
 
+  // Restores and persists the normal window geometry (position, size and
+  // maximized state) in %LOCALAPPDATA%\STKPad++\window_state.txt.
+  void RestoreWindowPlacement();
+  void SaveWindowPlacement();
+  std::wstring WindowStatePath() const;
+
   // The project to run.
   flutter::DartProject project_;
 
@@ -52,6 +58,9 @@ class FlutterWindow : public Win32Window {
   bool fullscreen_ = false;
   LONG_PTR saved_style_ = 0;
   WINDOWPLACEMENT saved_placement_{};
+
+  // True when the persisted geometry asked for a maximized start.
+  bool start_maximized_ = false;
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_
