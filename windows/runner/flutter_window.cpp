@@ -147,7 +147,7 @@ void FlutterWindow::RestoreWindowPlacement() {
   if (!hwnd) return;
   const std::wstring path = WindowStatePath();
   if (path.empty()) return;
-  std::ifstream in(std::filesystem::path(path));
+  std::ifstream in{std::filesystem::path(path)};
   if (!in) return;
   int x = 0, y = 0, width = 0, height = 0, maximized = 0;
   if (!(in >> x >> y >> width >> height >> maximized)) return;
@@ -174,7 +174,7 @@ void FlutterWindow::SaveWindowPlacement() {
   const int width = rect.right - rect.left;
   const int height = rect.bottom - rect.top;
   if (width < 600 || height < 400) return;
-  std::ofstream out(std::filesystem::path(path), std::ios::trunc);
+  std::ofstream out{std::filesystem::path(path), std::ios::trunc};
   if (!out) return;
   out << rect.left << ' ' << rect.top << ' ' << width << ' ' << height << ' '
       << (placement.showCmd == SW_SHOWMAXIMIZED ? 1 : 0);
