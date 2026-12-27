@@ -335,6 +335,13 @@ class SettingsScreen extends StatelessWidget {
                     },
                   ),
                 ),
+                const Divider(),
+                SwitchListTile(
+                  title: Text(l10n.tr('settings.backupOnSave')),
+                  subtitle: Text(l10n.tr('settings.backupOnSaveSubtitle')),
+                  value: settings.backupOnSave,
+                  onChanged: settings.setBackupOnSave,
+                ),
                 // Pinch-to-zoom and haptic feedback are touch-only features;
                 // hide them on desktop PCs where they have no effect.
                 if (!isDesktop) ...[
