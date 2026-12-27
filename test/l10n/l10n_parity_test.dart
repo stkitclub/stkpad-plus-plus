@@ -36,6 +36,32 @@ void main() {
       }
     });
 
+    test('localization files are valid UTF-8 without a BOM', () {
+      for (final lang in AppBrand.supportedLocales) {
+        final bytes = File('assets/l10n/$lang.json').readAsBytesSync();
+        final hasBom = bytes.length >= 3 &&
+            bytes[0] == 0xEF &&
+            bytes[1] == 0xBB &&
+            bytes[2] == 0xBF;
+        expect(hasBom, isFalse, reason: '$lang.json starts with a UTF-8 BOM');
+        expect(
+          () => utf8.decode(bytes),
+          returnsNormally,
+          reason: '$lang.json is not valid UTF-8',
+        );
+      }
+    });
+
+    test('every supported locale has exactly one localization file', () {
+      final files = Directory('assets/l10n')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))
+          .map((f) => f.uri.pathSegments.last.replaceAll('.json', ''))
+          .toSet();
+      expect(files, AppBrand.supportedLocales.toSet());
+    });
+
     test('all four locales have identical keys and non-empty values', () {
       final english = locales['en']!;
       expect(english, isNotEmpty);

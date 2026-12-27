@@ -52,7 +52,7 @@ Layihə artıq `stkpad-src.zip` daxilində deyil: bütün mənbə kodu birbaşa 
 ```bash
 flutter pub get
 flutter analyze --no-pub   # No issues found!
-flutter test --no-pub      # 255 test: unit + widget + PC/desktop + brend + release hüquqi yoxlamaları
+flutter test --no-pub      # 297 test: unit + widget + PC/desktop + brend + release hüquqi yoxlamaları
 ```
 
 Testlər `test/` qovluğundadır: `DevUtils`, `PathUtils`, `SearchReplacer`, `TextEncodingCodec`, formatter-lər (`JsonTools`, `MarkupFormatter`, `SqlFormatter`, `BracketDiagnostics`), sintaksis tokenizer/highlighter (`test/syntax/syntax_tokenizer_test.dart`), `EditorTab`, `line_diff`, `WorkspaceController`, `AppSettingsController`, SAF sənəd/icazə axını (`test/services/saf_document_test.dart`), PC platforma testləri (`test/platform/pc_platform_test.dart`: WebView dəstəyi matrisi, Windows/Linux HTML fallback-u, Markdown preview, masaüstü SafBridge fallback-i, `STKPad++` brend/repo yoxlaması, PC-də toxunmağa xas seçimlərin gizlədilməsi), lokalizasiya parity-si və tam tətbiq smoke widget testi. CI workflow-u (`build-apk.yml`) APK build-dən əvvəl `flutter analyze` və `flutter test` işlədir.
@@ -190,11 +190,11 @@ Tam analiz, aşkar edilmiş problemlər və onların həlli [`docs/ANALYSIS.md`]
 - PC uyğunlaşdırması: `PlatformCapabilities` ilə WebView dəstəyi yoxlanılır, Windows/Linux-da HTML preview mənbə fallback-i göstərir; `Settings`-də Android-ə xas icazə kartı gizlədilir və təkrar kart düzəldilib; Windows runner `STKPad++` adı, brend ikonu və 1360×860 ölçüsü ilə hazırlanıb; `.gitignore`-dan `/windows/` çıxarılıb.
 - Brendinq və PC mətnləri: tətbiq adı 4 dildə `STKPad++`-dır, “Mobile”/“mobil” mətnləri PC-yə uyğun təsvirlərlə əvəzlənib; Dart paketi `stkpad`, Windows icra faylı `stkpad.exe` (CMake, `Runner.rc`, `AppBrand.repoName = 'stkpad-plus-plus'`); Settings-də toxunmağa xas pinch-zoom və titrəmə seçimləri PC-də gizlədilir.
 - Windows release: `v*` teqi push olunanda `.github/workflows/build-windows.yml` GitHub Release yaradır (`STKPad++-PC-Windows-<teq>.zip` + `SHA256SUMS.txt`); APK release-i isə mobil repodan yayımlanır.
-- `flutter analyze`: 0 issue; `flutter test`: 255 test keçir.
+- `flutter analyze`: 0 issue; `flutter test`: 297 test keçir.
 
 Hələ də yalnız real mühitdə yoxlanıla bilən sahələr:
 
-- **Windows build (`flutter build windows --release`)** bu mühitdə (Visual Studio C++ workload / Windows SDK olmadığı üçün) işlədilə bilmədi; `windows/` runner və CMake faylları commit olunub, Dart tərəfi `flutter analyze` və 255 testlə yoxlanılıb. Build üçün yuxarıdakı “Tələblər”ə baxın.
+- **Windows build (`flutter build windows --release`)** bu mühitdə (Visual Studio C++ workload / Windows SDK olmadığı üçün) işlədilə bilmədi; `windows/` runner və CMake faylları commit olunub, Dart tərəfi `flutter analyze` və 297 testlə yoxlanılıb. Build üçün yuxarıdakı “Tələblər”ə baxın.
 - **APK build, native SAF/platform kanalı və intent handler, WebView, pinch-zoom, share** bu mühitdə (JDK/Android SDK/cihaz olmadığı üçün) kompilyasiya/real cihazda yoxlanılmayıb; Dart tərəfi fake körpü ilə unit/widget testlərlə əhatə olunub, CI workflow APK-nı build edir.
 - **HTML preview**: Windows/Linux-da canlı render və JS console yoxdur (mənbə görünüşü); real brauzer mühiti tələb olunur.
 - **Sintaksis yoxlaması tam parser deyil**: mötərizə/string/comment/regex balansı və Python girintisi yoxlanır, lakin dilin tam qrammatik/semantik analizi (tip yoxlaması, JS ASI və s.) əhatə olunmur.

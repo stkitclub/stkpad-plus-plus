@@ -169,14 +169,14 @@ void main() {
 
     test('README and DISTRIBUTION document the release checks', () {
       final readme = _read('README.md');
-      expect(readme, contains('255 test'));
+      expect(readme, contains('297 test'));
       expect(readme, contains('Versiya'));
       expect(readme, contains('github.com/stkitclub/stkpad-plus-plus'));
       expect(readme, isNot(contains('stkpad-plus-plus-pc')));
       final distribution = _read('DISTRIBUTION.md');
       expect(distribution, contains('1.2.0+3'));
       expect(distribution, contains('THIRD_PARTY_NOTICES.md'));
-      expect(distribution, contains('255 unit + widget + release tests'));
+      expect(distribution, contains('297 unit + widget + release tests'));
       expect(distribution, contains('stkpad.exe'));
       expect(distribution, isNot(contains('stkpad_mobile')));
     });
